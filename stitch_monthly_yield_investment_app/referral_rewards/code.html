@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stature Finance - Referrals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary": "#006c49",
+                      "on-tertiary-fixed": "#191c1e",
+                      "surface-container-high": "#dce9ff",
+                      "surface-bright": "#f8f9ff",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-background": "#0b1c30",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "on-primary-fixed": "#131b2e",
+                      "on-surface-variant": "#45464d",
+                      "surface-container-highest": "#d3e4fe",
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#818486",
+                      "on-secondary-fixed": "#002113",
+                      "surface-dim": "#cbdbf5",
+                      "surface-container-low": "#eff4ff",
+                      "secondary-fixed-dim": "#4edea3",
+                      "on-primary-container": "#7c839b",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-surface": "#0b1c30",
+                      "tertiary": "#000000",
+                      "on-error": "#ffffff",
+                      "surface-container": "#e5eeff",
+                      "surface-variant": "#d3e4fe",
+                      "on-secondary-container": "#00714d",
+                      "on-secondary": "#ffffff",
+                      "inverse-surface": "#213145",
+                      "surface": "#f8f9ff",
+                      "surface-tint": "#565e74",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#3f465c",
+                      "on-primary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-container": "#6cf8bb",
+                      "outline": "#76777d",
+                      "inverse-primary": "#bec6e0",
+                      "primary": "#000000",
+                      "on-tertiary": "#ffffff",
+                      "outline-variant": "#c6c6cd",
+                      "tertiary-container": "#191c1e",
+                      "inverse-on-surface": "#eaf1ff",
+                      "primary-container": "#131b2e",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "on-error-container": "#93000a",
+                      "primary-fixed": "#dae2fd",
+                      "primary-fixed-dim": "#bec6e0",
+                      "on-secondary-fixed-variant": "#005236",
+                      "background": "#f8f9ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "1rem",
+                      "container-margin": "1rem",
+                      "stack-sm": "0.5rem",
+                      "safe-area-bottom": "2rem",
+                      "stack-lg": "2rem",
+                      "gutter": "1rem"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "data-display": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "data-display": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "500"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+        }
+        .emerald-glow {
+            box-shadow: 0 4px 12px rgba(0, 108, 73, 0.08);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant flex justify-between items-center px-container-margin py-stack-sm w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional studio headshot of a young entrepreneur, featuring soft natural lighting against a minimalist gray background. The subject is wearing a clean navy blazer, reflecting a corporate modern and trustworthy financial professional aesthetic. The mood is high-clarity, confident, and approachable, aligned with premium investment branding." src="https://lh3.googleusercontent.com/aida/AP1WRLvx5bFAvmETlaEyWoRwJwOrUVrk5JYPPlkFpfjaEeYspZOwGhv5o7dKR_fxv79CTZknvMt2nyXQBVRukViPHYoC4G6NDYUs_yz1HjhdWDptEBt_-hDf3ovR3dNwkNNb7mcNEyhMa48XwObPnxnfO6S1AGdPX4vowVM1Ik2AYfwUcw8EYqzVxzGg_-vhKTKUmHjdOmhPTPEzPY-96LpgPjbKE7BR3bw28M_hyZpuCL1Cs-TK_CuYdKhYwnly"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Stature Finance</h1>
+</div>
+<button class="material-symbols-outlined text-secondary hover:opacity-80 transition-opacity active:scale-95 transition-transform" data-icon="notifications">notifications</button>
+</header>
+<main class="px-container-margin py-stack-lg space-y-stack-lg">
+<!-- Hero Section: Referral Value Prop -->
+<section class="relative overflow-hidden rounded-xl bg-primary-container p-6 text-on-primary-fixed shadow-md">
+<div class="absolute top-0 right-0 -mr-12 -mt-12 w-48 h-48 bg-secondary opacity-20 rounded-full blur-3xl"></div>
+<div class="relative z-10">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-2">Share the Growth</h2>
+<p class="font-body-md text-body-md opacity-80 max-w-[280px] mb-6">Earn up to $50 in investment credits for every friend who starts their portfolio.</p>
+<div class="flex items-center gap-4">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md uppercase tracking-wider opacity-60">Your Reward</span>
+<span class="font-data-display text-data-display text-secondary-fixed">$50.00</span>
+</div>
+<div class="h-10 w-px bg-outline-variant opacity-20"></div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md uppercase tracking-wider opacity-60">Friend Gets</span>
+<span class="font-data-display text-data-display text-secondary-fixed">$25.00</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Referral Code Section -->
+<section class="glass-card rounded-xl p-6 emerald-glow">
+<h3 class="font-headline-md text-headline-md mb-4 text-on-surface">Invite Friends</h3>
+<div class="space-y-stack-md">
+<div class="relative">
+<label class="font-label-md text-label-md text-on-surface-variant mb-1 block">Personal Referral Code</label>
+<div class="flex items-center gap-2">
+<div class="flex-grow bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 font-mono font-bold text-lg tracking-widest text-primary">
+                            STATURE-882X
+                        </div>
+<button class="bg-secondary text-white w-12 h-12 rounded-lg flex items-center justify-center active:scale-95 transition-transform" onclick="copyCode()">
+<span class="material-symbols-outlined">content_copy</span>
+</button>
+</div>
+</div>
+<div class="pt-2">
+<p class="font-label-md text-label-md text-on-surface-variant mb-3">Quick Share</p>
+<div class="flex justify-between gap-3">
+<button class="flex-1 flex flex-col items-center gap-2 p-3 rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">
+<img alt="WhatsApp" class="w-6 h-6" data-alt="A minimalist digital icon of a messaging bubble in a vibrant emerald green color, representing instant communication. The icon is set against a clean, white background with subtle depth and soft lighting to match a modern investment application's design system. The aesthetic is corporate yet fluid and accessible." src="https://lh3.googleusercontent.com/aida/AP1WRLuG-YOQEWx2CyBGiXfrT-7K3IXPFj084kTmTzROLMXjn-_XD4uKP_9RP2O8GMbdWgtrzangPvVEX_OfIsl4D3fzvko2DPHgaG0wDgjMiQkEgLweoDhFFGni6y879Y2gu8bDWD6h3Bm-Q2-cXY_dbfP4rI-46_4LojFzPVa3-r93g9o2oGwFSgV6SrASMJmzezkwKU60y4P0PlMdOvv-S56m8td3ANplo0mhEIripe8o_2LbdjjsOsm3evJC"/>
+<span class="font-label-md text-label-md">WhatsApp</span>
+</button>
+<button class="flex-1 flex flex-col items-center gap-2 p-3 rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">
+<img alt="X" class="w-6 h-6" data-alt="A sleek, modern digital icon of a stylized bird or brand logo in deep primary navy blue, representing social media sharing. The icon is rendered with high clarity and precision, positioned on a bright, minimalist background that conveys professional authority and modern tech-driven growth within a financial app context." src="https://lh3.googleusercontent.com/aida/AP1WRLttJZjPvU3OL44Uwd7PXGyQeitwwHIkfEdfvZdBbOASaFN2YibIOIAy2l6950K78QwR8hIEh-2uxlyCHDGTJrE_lZR-JAr81j_I-7lHynRQTcqU3gIYperU9AqpG23QmjmAgI8ZtwuWI_pC8HsVjn6-5oQ2K1OiGnEf70n3a1xgehknRN3EqlRffmoEyXjPDWNogqAf1F7ab-Vm_pwiczlxxb2Cx-RilqzNqVZVPZL809WfkvktinVJ1LCx"/>
+<span class="font-label-md text-label-md">X (Twitter)</span>
+</button>
+<button class="flex-1 flex flex-col items-center gap-2 p-3 rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-on-surface">more_horiz</span>
+<span class="font-label-md text-label-md">More</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Earnings Dashboard -->
+<section class="space-y-stack-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Earnings from Referrals</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="glass-card p-4 rounded-xl border-l-4 border-secondary">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-1">Total Earned</span>
+<span class="font-data-display text-data-display text-secondary">$1,250.00</span>
+</div>
+<div class="glass-card p-4 rounded-xl">
+<span class="font-label-md text-label-md text-on-surface-variant block mb-1">Pending</span>
+<span class="font-data-display text-data-display text-on-surface-variant">$150.00</span>
+</div>
+</div>
+</section>
+<!-- Recent Referrals List -->
+<section class="space-y-stack-md">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Referrals</h3>
+<button class="text-secondary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+<!-- Referral Row 1 -->
+<div class="flex items-center justify-between p-4 border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold">
+                            JD
+                        </div>
+<div>
+<p class="font-body-md text-body-md font-semibold">Julianna Doe</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Joined 2 days ago</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-body-md text-body-md font-bold text-secondary">+$50.00</p>
+<span class="inline-block px-2 py-0.5 bg-secondary/10 text-secondary rounded-full font-label-md text-[10px] uppercase">Completed</span>
+</div>
+</div>
+<!-- Referral Row 2 -->
+<div class="flex items-center justify-between p-4 border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant font-bold">
+                            MK
+                        </div>
+<div>
+<p class="font-body-md text-body-md font-semibold">Marcus Kane</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Joined yesterday</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-body-md text-body-md font-bold text-on-surface-variant">$0.00</p>
+<span class="inline-block px-2 py-0.5 bg-surface-container text-on-surface-variant rounded-full font-label-md text-[10px] uppercase">Pending Deposit</span>
+</div>
+</div>
+<!-- Referral Row 3 -->
+<div class="flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold">
+                            SH
+                        </div>
+<div>
+<p class="font-body-md text-body-md font-semibold">Sarah Hughes</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Joined Oct 24, 2023</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-body-md text-body-md font-bold text-secondary">+$50.00</p>
+<span class="inline-block px-2 py-0.5 bg-secondary/10 text-secondary rounded-full font-label-md text-[10px] uppercase">Completed</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Graphic / Bento Element -->
+<section class="grid grid-cols-1 gap-4">
+<div class="bg-surface-bright border border-outline-variant p-6 rounded-xl flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Conversion Rate</h4>
+<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] px-2 py-1 rounded font-bold">TOP 5%</span>
+</div>
+<div class="flex items-end gap-2">
+<span class="font-data-display text-[42px] leading-none text-primary">68%</span>
+<div class="flex gap-1 items-end h-12 pb-1">
+<div class="w-1.5 bg-secondary/20 h-4 rounded-full"></div>
+<div class="w-1.5 bg-secondary/40 h-6 rounded-full"></div>
+<div class="w-1.5 bg-secondary/60 h-10 rounded-full"></div>
+<div class="w-1.5 bg-secondary h-8 rounded-full"></div>
+<div class="w-1.5 bg-secondary h-12 rounded-full"></div>
+</div>
+</div>
+<p class="font-label-md text-label-md text-secondary mt-2">12 of 18 invites activated their accounts</p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center bg-surface pb-safe-area-bottom px-gutter z-50 h-16 shadow-md border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Invest</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary font-bold hover:text-secondary transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group_add</span>
+<span class="font-label-md text-label-md">Referrals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        function copyCode() {
+            const code = 'STATURE-882X';
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = event.currentTarget;
+                const icon = btn.querySelector('.material-symbols-outlined');
+                const originalIcon = icon.innerText;
+                
+                icon.innerText = 'check';
+                btn.classList.add('bg-green-600');
+                
+                setTimeout(() => {
+                    icon.innerText = originalIcon;
+                    btn.classList.remove('bg-green-600');
+                }, 2000);
+            });
+        }
+
+        // Simple interaction for referral list items
+        document.querySelectorAll('.hover\\:bg-surface-container-low').forEach(item => {
+            item.addEventListener('click', () => {
+                item.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    item.style.transform = 'scale(1)';
+                }, 100);
+            });
+        });
+    </script>
+</body></html>

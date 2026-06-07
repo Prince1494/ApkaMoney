@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Panel - User List</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid #E2E8F0;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "tertiary-fixed": "#e0e3e5",
+                        "on-background": "#0b1c30",
+                        "secondary": "#006c49",
+                        "secondary-container": "#6cf8bb",
+                        "primary-container": "#131b2e",
+                        "primary-fixed": "#dae2fd",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary-container": "#818486",
+                        "outline-variant": "#c6c6cd",
+                        "on-tertiary-fixed": "#191c1e",
+                        "inverse-surface": "#213145",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed-variant": "#005236",
+                        "outline": "#76777d",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "primary": "#000000",
+                        "surface-container": "#e5eeff",
+                        "surface-container-low": "#eff4ff",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#7c839b",
+                        "on-surface-variant": "#45464d",
+                        "background": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#000000",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-tint": "#565e74",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary-container": "#191c1e",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-high": "#dce9ff",
+                        "surface": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "2rem",
+                        "container-margin": "1rem",
+                        "gutter": "1rem",
+                        "stack-sm": "0.5rem",
+                        "safe-area-bottom": "2rem",
+                        "stack-md": "1rem"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "data-display": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "data-display": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 flex items-center px-container-margin h-16 w-full bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary p-2 hover:bg-surface-container transition-colors rounded-full active:opacity-80 transition-opacity">arrow_back</button>
+<h1 class="font-headline-md text-headline-md text-primary">Admin Panel</h1>
+</div>
+<div class="ml-auto flex items-center gap-stack-md">
+<div class="hidden md:flex gap-4">
+<span class="text-primary font-label-md text-label-md px-2 py-1">Overview</span>
+<span class="text-primary font-label-md text-label-md px-2 py-1 border-b-2 border-primary">Users</span>
+<span class="text-on-surface-variant font-label-md text-label-md px-2 py-1">Transactions</span>
+<span class="text-on-surface-variant font-label-md text-label-md px-2 py-1">Settings</span>
+</div>
+<img alt="Admin Profile" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="A professional high-resolution close-up portrait of a senior financial executive in a minimalist studio. The lighting is sophisticated and soft, emphasizing clean lines and a corporate modern aesthetic. The background is a soft, blurred office environment with neutral tones of navy and white, evoking a sense of stable authority and quiet confidence." src="https://lh3.googleusercontent.com/aida/AP1WRLuruglqPxuKP4U26UPYzAkbBB1RGmS7Z3EN8lmUcmK5BB7rXCpQA_CrHIV3bydkrh2V7pmXjZ8M48cln2A64xYLPtz-S3R52kVqmy57YvF37qHSbr-7PF1i5YTQoCrjDaRLetUhpbE24PBfUqou76qlMHZ5uqvuZbXXpQZImTVJ4fYWlKd5dV2u26z2mu9a3ZK7IkuQ1m81jtBZma7uQOl0Kd-enyeSWmaUdc70LPxn8df6TP7YtfgLecFL"/>
+</div>
+</header>
+<main class="max-w-6xl mx-auto px-container-margin pt-stack-lg">
+<!-- Dashboard Header & Stats -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-stack-md mb-stack-lg">
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-background">Customer Directory</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">Manage 1,284 registered investors and their KYC status.</p>
+</div>
+<div class="flex gap-stack-sm">
+<button class="bg-primary text-on-primary h-[52px] px-6 rounded-lg font-label-md text-label-md flex items-center gap-2 hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+                    ADD NEW USER
+                </button>
+</div>
+</div>
+<!-- Search & Filter Bar -->
+<section class="glass-card rounded-xl p-4 mb-stack-md shadow-sm">
+<div class="flex flex-col md:flex-row gap-4 items-center">
+<div class="relative w-full md:flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md focus:outline-none focus:border-primary transition-colors" placeholder="Search by name, email, or wallet address..." type="text"/>
+</div>
+<div class="flex gap-2 w-full md:w-auto overflow-x-auto hide-scrollbar">
+<button class="flex items-center gap-1 px-4 py-2 bg-surface-container-high border border-outline-variant rounded-full text-on-surface font-label-md text-label-md whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        All Status
+                    </button>
+<button class="flex items-center gap-1 px-4 py-2 bg-surface border border-outline-variant rounded-full text-on-surface-variant font-label-md text-label-md whitespace-nowrap">
+                        Verified
+                    </button>
+<button class="flex items-center gap-1 px-4 py-2 bg-surface border border-outline-variant rounded-full text-on-surface-variant font-label-md text-label-md whitespace-nowrap">
+                        Pending
+                    </button>
+<button class="flex items-center gap-1 px-4 py-2 bg-surface border border-outline-variant rounded-full text-on-surface-variant font-label-md text-label-md whitespace-nowrap">
+                        Sort: Value
+                        <span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+</section>
+<!-- User List Table -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">User Profile</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">KYC Status</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Portfolio Value</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Growth</th>
+<th class="px-6 py-4 text-right"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<img class="w-10 h-10 rounded-full" data-alt="A clean, professional headshot of a young professional with a modern corporate aesthetic. The image features soft, high-key lighting, a minimalist background in shades of light grey and white, and a sharp focus. The style is consistent with high-end financial app UI photography, projecting trust and clarity." src="https://lh3.googleusercontent.com/aida/AP1WRLtosWHs6ZEzbteI8qyZHiSL6o7x6gbOTv47M8DTvnL3Yus73GCzM4Of1yCl2k2n5Ie4eBQXX0O3sb4dDowO1Gr0g-lh4ijjiN7wdwyOyZ2UsxUEtj3Eb34vuYwhAhBdh-axiPYccnOh1T079MS8K0_yYEQlHjyv3y3XEc-TsGSuWZ4IajODhf6o1OTfIxevkYt6Prx2eZueupcMNm7tftRTMtv-0eBky0y0X-ZQ663QVgKX7FHBTLlCxe1Y"/>
+<div>
+<p class="font-body-lg text-body-lg text-on-surface font-semibold">Alexander Wright</p>
+<p class="text-on-surface-variant font-label-md text-label-md">alex.wright@capital.io</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary/10 text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px] mr-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Verified
+                                </span>
+</td>
+<td class="px-6 py-4">
+<p class="font-data-display text-[18px] text-on-surface">$245,892.40</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<svg class="w-16 h-8 text-secondary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 100 40">
+<path d="M0 35 L10 30 L25 32 L40 20 L60 25 L80 10 L100 5"></path>
+</svg>
+<span class="text-secondary font-label-md text-label-md">+12.4%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<img class="w-10 h-10 rounded-full" data-alt="A professional, friendly headshot of a middle-aged female investor. The portrait is styled with a minimalist, clean-line aesthetic. Lighting is bright and even, against a soft-focus office background that uses a palette of whites and soft blues. The overall mood is reliable, authoritative, and modern corporate." src="https://lh3.googleusercontent.com/aida/AP1WRLtXw-1H6LnTvWXudvvsr6D5WaLJRE5h7YZG6uEgiyVpbncCJP4TAx-JMKa2evbw3H4tlYJYLKCqVi1PdSZnHfXVCdddtU21hwkCfE_6gs-xPH2ODd2WJNLhl-r2PpiUmurSpxfPmWUa66UhDXGNWHA6VoLLn9ZSfno1eMOaMx5DpI7ZbPqpYAOIvoe7cF_Z0wWUih1ngA-YnRiPJWUTW9xJZGmB29YfRADhCS_jdyMcf0iN9iEdNlmt43Wf"/>
+<div>
+<p class="font-body-lg text-body-lg text-on-surface font-semibold">Sarah Jenkins</p>
+<p class="text-on-surface-variant font-label-md text-label-md">s.jenkins@vanguard.net</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px] mr-1">schedule</span>
+                                    Pending
+                                </span>
+</td>
+<td class="px-6 py-4">
+<p class="font-data-display text-[18px] text-on-surface">$12,400.00</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<svg class="w-16 h-8 text-error" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 100 40">
+<path d="M0 5 L20 15 L40 10 L60 30 L80 25 L100 35"></path>
+</svg>
+<span class="text-error font-label-md text-label-md">-2.1%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<img class="w-10 h-10 rounded-full" data-alt="A sharp, modern portrait of a tech-savvy investor in a contemporary setting. The visual style follows a 'Corporate Modern' philosophy with high clarity, generous whitespace, and a precision-engineered look. Lighting is sharp and professional, highlighting detail against a minimalist tech-oriented workspace." src="https://lh3.googleusercontent.com/aida/AP1WRLvZu8lFGcxkEZxMfe9m88D7JQf5nNUW4BTAT5JUq9W0w3VpdpRVWASKEmj-jjydEX2uUddpoGUQiST25vMUPCpQXvJ9JodeZiLUv-plXGQULKCBOLwknWtlLrimgc83OAyFIevaOGTwLoSA8laWfEO3Z2XDaLtexBIB3elSuLqZhSijySDuQIRYEmoTeGyJKxuiRAnw8Mber4EvM8p7w_jmpGQL3omUsNBvhIUiAMiPlGmRW_6zfnj43TWQ"/>
+<div>
+<p class="font-body-lg text-body-lg text-on-surface font-semibold">David Chen</p>
+<p class="text-on-surface-variant font-label-md text-label-md">dchen_global@gmail.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary/10 text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px] mr-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Verified
+                                </span>
+</td>
+<td class="px-6 py-4">
+<p class="font-data-display text-[18px] text-on-surface">$1,052,310.15</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<svg class="w-16 h-8 text-secondary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 100 40">
+<path d="M0 38 L20 30 L40 35 L60 20 L80 25 L100 5"></path>
+</svg>
+<span class="text-secondary font-label-md text-label-md">+24.8%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<img class="w-10 h-10 rounded-full" data-alt="A minimalist and high-quality headshot of a female digital native investor. The style is 'quiet confidence', using high-key studio lighting to create a bright, professional appearance. The background is a blurred high-end lounge area with navy accents, ensuring a sense of institutional stability." src="https://lh3.googleusercontent.com/aida/AP1WRLvethWiOZeIo7eWau781LWLC3g4ayCXrEMNSpOM7kTyjfHMim2o32zaGBY4w9r5chv1FSM11nLod3M2JJUJRmB6Fhx6oTpEJruUDUq14d5yJPt9tP4-lHEPdOswdIv2d_knnRJhgP4MvGWdr2SMHuX3dYyz59dazuejCLR0Mvfd2r5nUWlRZloFS0FLh74Iv8gOMzqTlwR6ctP6nfNaJgI9ZCvhNeu14LOwRywTvDGZNXvedwtCXXw4cyDl"/>
+<div>
+<p class="font-body-lg text-body-lg text-on-surface font-semibold">Elena Rodriguez</p>
+<p class="text-on-surface-variant font-label-md text-label-md">elena.rod@fintech.co</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary/10 text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px] mr-1" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Verified
+                                </span>
+</td>
+<td class="px-6 py-4">
+<p class="font-data-display text-[18px] text-on-surface">$45,602.12</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<svg class="w-16 h-8 text-secondary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 100 40">
+<path d="M0 30 L20 25 L40 28 L60 15 L80 18 L100 10"></path>
+</svg>
+<span class="text-secondary font-label-md text-label-md">+5.2%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+<p class="text-on-surface-variant font-label-md text-label-md">Showing 4 of 1,284 users</p>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- System Insights Bento Grid -->
+<div class="mt-stack-lg grid grid-cols-1 md:grid-cols-3 gap-stack-md">
+<div class="glass-card rounded-xl p-6 flex flex-col justify-between">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Total Assets Managed</span>
+<p class="font-data-display text-headline-lg mt-2">$42.8M</p>
+<div class="mt-4 flex items-center gap-2 text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+                    +8.4% this month
+                </div>
+</div>
+<div class="glass-card rounded-xl p-6 flex flex-col justify-between">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">Pending Verifications</span>
+<p class="font-data-display text-headline-lg mt-2">18</p>
+<div class="mt-4">
+<div class="w-full h-1 bg-tertiary-fixed rounded-full overflow-hidden">
+<div class="bg-secondary h-full" style="width: 75%"></div>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md mt-2">75% process completion rate</p>
+</div>
+</div>
+<div class="glass-card rounded-xl p-6 flex flex-col justify-between">
+<span class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">New Registrations</span>
+<p class="font-data-display text-headline-lg mt-2">124</p>
+<div class="mt-4 flex items-center gap-2 text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">group_add</span>
+                    Up 12% vs last week
+                </div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-2 pb-safe-area-bottom bg-surface shadow-md z-50">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md text-label-md">Transactions</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+</nav>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('click', () => {
+                row.classList.add('scale-[0.99]');
+                setTimeout(() => row.classList.remove('scale-[0.99]'), 100);
+            });
+        });
+
+        // Hover effect for filter buttons
+        document.querySelectorAll('.glass-card button').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                btn.classList.add('shadow-sm');
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.classList.remove('shadow-sm');
+            });
+        });
+    </script>
+</body></html>

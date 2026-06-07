@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verify Your Account | Stature Finance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#6ffbbe",
+                        "primary-fixed": "#dae2fd",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#bec6e0",
+                        "surface-tint": "#565e74",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface": "#f8f9ff",
+                        "on-secondary-container": "#00714d",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-container": "#131b2e",
+                        "primary": "#000000",
+                        "on-tertiary-container": "#818486",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "surface-dim": "#cbdbf5",
+                        "secondary": "#006c49",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#191c1e",
+                        "on-primary-container": "#7c839b",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#0b1c30",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "inverse-surface": "#213145",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container": "#e5eeff",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary-fixed": "#e0e3e5",
+                        "secondary-container": "#6cf8bb",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c6c6cd",
+                        "on-surface-variant": "#45464d",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#000000",
+                        "outline": "#76777d",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed": "#131b2e",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "background": "#f8f9ff",
+                        "on-tertiary-fixed": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "1rem",
+                        "stack-sm": "0.5rem",
+                        "stack-md": "1rem",
+                        "safe-area-bottom": "2rem",
+                        "gutter": "1rem",
+                        "stack-lg": "2rem"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "data-display": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "data-display": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .otp-input:focus {
+            border-color: #0b1c30;
+            box-shadow: inset 0 0 0 1px #0b1c30;
+            outline: none;
+        }
+        .bg-gradient-auth {
+            background: linear-gradient(135deg, #f8f9ff 0%, #dae2fd 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-gradient-auth min-h-screen font-body-md text-on-surface selection:bg-secondary-fixed">
+<!-- Top Navigation Anchor -->
+<header class="flex items-center px-container-margin h-16 w-full docked full-width top-0 bg-transparent">
+<button aria-label="Back" class="hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<span class="ml-4 font-headline-md text-headline-md font-bold text-on-surface">Stature Finance</span>
+</header>
+<main class="flex flex-col items-center justify-center px-container-margin py-stack-lg min-h-[calc(100vh-64px)]">
+<!-- Verification Card -->
+<div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-xl shadow-[0_4px_12px_rgba(0,108,73,0.04)] p-stack-lg">
+<div class="text-center mb-stack-lg">
+<div class="inline-flex items-center justify-center w-16 h-16 bg-surface-container rounded-full mb-stack-md">
+<span class="material-symbols-outlined text-secondary text-[32px]">mark_email_read</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-stack-sm">Verify Your Account</h1>
+<p class="font-body-md text-on-surface-variant px-stack-md">Enter the 6-digit code sent to your email.</p>
+</div>
+<!-- OTP Input Section -->
+<form class="space-y-stack-lg" id="otp-form">
+<div class="flex justify-between gap-2 mb-stack-md">
+<input class="otp-input w-12 h-14 text-center text-headline-md font-bold bg-surface-container-lowest border border-outline-variant rounded-lg transition-all" inputmode="numeric" maxlength="1" pattern="\d*" type="text"/>
+<input class="otp-input w-12 h-14 text-center text-headline-md font-bold bg-surface-container-lowest border border-outline-variant rounded-lg transition-all" inputmode="numeric" maxlength="1" pattern="\d*" type="text"/>
+<input class="otp-input w-12 h-14 text-center text-headline-md font-bold bg-surface-container-lowest border border-outline-variant rounded-lg transition-all" inputmode="numeric" maxlength="1" pattern="\d*" type="text"/>
+<input class="otp-input w-12 h-14 text-center text-headline-md font-bold bg-surface-container-lowest border border-outline-variant rounded-lg transition-all" inputmode="numeric" maxlength="1" pattern="\d*" type="text"/>
+<input class="otp-input w-12 h-14 text-center text-headline-md font-bold bg-surface-container-lowest border border-outline-variant rounded-lg transition-all" inputmode="numeric" maxlength="1" pattern="\d*" type="text"/>
+<input class="otp-input w-12 h-14 text-center text-headline-md font-bold bg-surface-container-lowest border border-outline-variant rounded-lg transition-all" inputmode="numeric" maxlength="1" pattern="\d*" type="text"/>
+</div>
+<div class="text-center">
+<p class="font-label-md text-label-md text-on-surface-variant">
+                        Didn't receive a code? 
+                        <span class="text-secondary" id="timer-container">Resend in <span id="timer">0:59</span></span>
+<button class="hidden text-secondary font-bold hover:underline" id="resend-btn" type="button">Resend Code</button>
+</p>
+</div>
+<!-- Primary Action Button -->
+<button class="w-full h-[52px] bg-secondary text-on-secondary font-headline-md rounded-lg hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center" type="submit">
+                    Verify Code
+                </button>
+</form>
+</div>
+<!-- Atmospheric Visual Element -->
+<div class="mt-stack-lg opacity-40 grayscale group hover:grayscale-0 transition-all duration-500">
+<img alt="Secure Verification Background" class="w-32 h-32 object-contain" data-alt="A clean and professional 3D abstract visualization of encrypted data streams and secure nodes. The composition features soft emerald green highlights against a pristine white and navy blue technological backdrop. The lighting is diffused and corporate, evoking a sense of high-level financial security and modern stability. The style is minimalist digital art with clear, sharp geometric precision." src="https://lh3.googleusercontent.com/aida/AP1WRLsk_UAHV3io1-JveEqjTDQ9MD50qyY8e_cX30dbwAk2tV0z5qBd5YHwhjjMpkMAnmIJ6VsERWV6mVT0Hoj0cZAyZvx3bF9ObsMqrTK0Pc7qr4Dz_Suxr97k-7cdJDtGfiaybZG5AQUyhFWuODquBNvi-2K4610s0mn0mu3NsyDTnczWt0D9hSkEBn3JReETfLq4cigVFJ52E3icpnJPIGSYdwRRT8WtDVbuQah6z8TACDUWe0ZzcPQSVabq"/>
+</div>
+</main>
+<script>
+        // OTP Focus Logic
+        const inputs = document.querySelectorAll('.otp-input');
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+
+        // Timer Logic
+        let seconds = 59;
+        const timerSpan = document.getElementById('timer');
+        const timerContainer = document.getElementById('timer-container');
+        const resendBtn = document.getElementById('resend-btn');
+
+        const countdown = setInterval(() => {
+            seconds--;
+            timerSpan.textContent = `0:${seconds < 10 ? '0' : ''}${seconds}`;
+            
+            if (seconds <= 0) {
+                clearInterval(countdown);
+                timerContainer.classList.add('hidden');
+                resendBtn.classList.remove('hidden');
+            }
+        }, 1000);
+
+        // Form Submit Simulation
+        document.getElementById('otp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const code = Array.from(inputs).map(i => i.value).join('');
+            if(code.length === 6) {
+                alert('Verifying code: ' + code);
+            } else {
+                alert('Please enter all 6 digits');
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Stature Finance - Support Chat</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#000000",
+                        "on-primary-fixed": "#131b2e",
+                        "outline-variant": "#c6c6cd",
+                        "tertiary-fixed": "#e0e3e5",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "surface-tint": "#565e74",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "secondary": "#006c49",
+                        "on-surface": "#0b1c30",
+                        "surface-container": "#e5eeff",
+                        "on-background": "#0b1c30",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed": "#6ffbbe",
+                        "primary-fixed": "#dae2fd",
+                        "outline": "#76777d",
+                        "secondary-container": "#6cf8bb",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "on-tertiary-container": "#818486",
+                        "tertiary-container": "#191c1e",
+                        "inverse-primary": "#bec6e0",
+                        "background": "#f8f9ff",
+                        "surface": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-secondary-container": "#00714d",
+                        "on-secondary-fixed": "#002113",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#131b2e",
+                        "on-primary-container": "#7c839b",
+                        "inverse-surface": "#213145",
+                        "primary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "0.5rem",
+                        "stack-md": "1rem",
+                        "gutter": "1rem",
+                        "stack-lg": "2rem",
+                        "safe-area-bottom": "2rem",
+                        "container-margin": "1rem"
+                    },
+                    "fontFamily": {
+                        "data-display": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "data-display": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .chat-container { height: calc(100vh - 4rem - 5rem); }
+        .message-bubble-inbound { border-bottom-left-radius: 4px; }
+        .message-bubble-outbound { border-bottom-right-radius: 4px; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .scroll-hide::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md overflow-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:opacity-80 active:scale-95">
+<span class="material-symbols-outlined text-secondary" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="Agent" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional portrait of a financial support agent in a modern, brightly lit office environment. She is smiling warmly at the camera, wearing a clean, navy blue blazer over a white shirt. The background is blurred, showing a high-end corporate office with soft emerald green accents and clean architectural lines, reinforcing a sense of institutional security and growth-oriented energy." src="https://lh3.googleusercontent.com/aida/AP1WRLsrbRnwAGw5I_WVPHEtmqYuxWUMg90LHkp6Z08azYBgm2uzTFLz7nCkUqPjpSHG5uw0tU2hvEhc7FQL24Eoc6D91Zjv2zRrGq5DbYZFg9U1chtiBLLvj_Huo6vHXgwfPCALHSvSRLRXHnJJyjJxvVVMn3NrVEs25XBuO6ItWs7lFZ6Y4BO7rcOPul4BgI-kKttmHFydBjAT3cAVpTswPjpkE_pUovaPfJuWRfa6FJXejLF8vRFiAOWKnv0"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-secondary border-2 border-surface rounded-full"></div>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface leading-tight">Sarah Chen</h1>
+<p class="font-label-md text-label-md text-secondary">Wealth Advisor • Online</p>
+</div>
+</div>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors active:opacity-80 active:scale-95">
+<span class="material-symbols-outlined text-secondary" data-icon="settings">settings</span>
+</button>
+</header>
+<!-- Main Chat Content -->
+<main class="chat-container mt-16 overflow-y-auto px-gutter py-stack-lg scroll-hide flex flex-col space-y-stack-md bg-background" id="chat-thread">
+<!-- Date Marker -->
+<div class="flex justify-center my-stack-md">
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md">TODAY</span>
+</div>
+<!-- Inbound Message -->
+<div class="flex flex-col items-start max-w-[85%]">
+<div class="bg-surface-container-highest text-on-surface p-stack-md rounded-xl message-bubble-inbound shadow-sm border border-outline-variant/30">
+<p class="font-body-md text-body-md">Hello! I'm Sarah, your Stature Finance advisor. I've noticed your interest in the Emerald Growth Fund. How can I assist you with your portfolio today?</p>
+</div>
+<span class="mt-1 ml-1 font-label-md text-label-md text-on-surface-variant">10:24 AM</span>
+</div>
+<!-- Outbound Message -->
+<div class="flex flex-col items-end self-end max-w-[85%]">
+<div class="bg-secondary text-on-secondary p-stack-md rounded-xl message-bubble-outbound shadow-sm">
+<p class="font-body-md text-body-md">Hi Sarah. I wanted to check if the current volatility in the tech sector will affect my Q3 yield projections for that fund.</p>
+</div>
+<span class="mt-1 mr-1 font-label-md text-label-md text-on-surface-variant">10:26 AM • Read</span>
+</div>
+<!-- Contextual Card (Bento Style) -->
+<div class="w-full max-w-sm self-start bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md shadow-sm">
+<div class="flex items-center gap-3 mb-stack-sm">
+<div class="p-2 bg-secondary/10 rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="trending_up">trending_up</span>
+</div>
+<h3 class="font-headline-md text-headline-md">Emerald Growth Fund</h3>
+</div>
+<div class="grid grid-cols-2 gap-stack-sm mb-stack-sm">
+<div class="bg-background p-2 rounded-lg border border-outline-variant/20">
+<p class="font-label-md text-label-md text-on-surface-variant">Current Yield</p>
+<p class="font-data-display text-[18px] text-secondary">8.42%</p>
+</div>
+<div class="bg-background p-2 rounded-lg border border-outline-variant/20">
+<p class="font-label-md text-label-md text-on-surface-variant">Tech Exposure</p>
+<p class="font-data-display text-[18px] text-on-surface">14.2%</p>
+</div>
+</div>
+<button class="w-full py-2 bg-surface-container-high hover:bg-surface-container text-on-surface font-label-md text-label-md rounded-lg transition-colors">
+                View Full Projections
+            </button>
+</div>
+<!-- Inbound Message -->
+<div class="flex flex-col items-start max-w-[85%]">
+<div class="bg-surface-container-highest text-on-surface p-stack-md rounded-xl message-bubble-inbound shadow-sm border border-outline-variant/30">
+<p class="font-body-md text-body-md">Great question. Our fund is hedged specifically for this. While the broader Nasdaq is down 4%, our exposure is limited to stable SaaS providers. Your Q3 yield is still tracking at 8.4%.</p>
+</div>
+<span class="mt-1 ml-1 font-label-md text-label-md text-on-surface-variant">10:28 AM</span>
+</div>
+<!-- Agent is typing... -->
+<div class="flex items-center gap-2 text-on-surface-variant opacity-60 ml-2" id="typing-indicator">
+<div class="flex gap-1">
+<div class="w-1.5 h-1.5 bg-on-surface-variant rounded-full animate-bounce"></div>
+<div class="w-1.5 h-1.5 bg-on-surface-variant rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+<div class="w-1.5 h-1.5 bg-on-surface-variant rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+</div>
+<span class="font-label-md text-label-md">Sarah is typing...</span>
+</div>
+</main>
+<!-- Bottom Action Area -->
+<div class="fixed bottom-0 w-full bg-surface border-t border-outline-variant pb-safe-area-bottom z-50">
+<div class="flex items-center gap-stack-sm px-gutter py-stack-md">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</button>
+<div class="flex-1 relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-full px-5 py-3 focus:outline-none focus:ring-1 focus:ring-secondary font-body-md text-on-surface placeholder:text-on-surface-variant/50" placeholder="Type your message..." type="text"/>
+</div>
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-secondary text-on-secondary shadow-sm active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="send" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+<script>
+        // Subtle scroll to bottom on load
+        window.onload = () => {
+            const chatThread = document.getElementById('chat-thread');
+            chatThread.scrollTop = chatThread.scrollHeight;
+        };
+
+        // Micro-interaction: Typing indicator toggle simulation
+        setInterval(() => {
+            const typingIndicator = document.getElementById('typing-indicator');
+            typingIndicator.classList.toggle('opacity-0');
+            typingIndicator.classList.toggle('opacity-60');
+        }, 3000);
+
+        // Simple input focus behavior
+        const input = document.querySelector('input');
+        input.addEventListener('focus', () => {
+            document.querySelector('.chat-container').style.height = 'calc(100vh - 4rem - 12rem)'; // Adjust for keyboard simulation
+        });
+        input.addEventListener('blur', () => {
+            document.querySelector('.chat-container').style.height = 'calc(100vh - 4rem - 5rem)';
+        });
+    </script>
+</body></html>

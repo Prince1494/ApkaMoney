@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stature Finance | Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#006c49",
+                    "on-tertiary-fixed": "#191c1e",
+                    "surface-container-high": "#dce9ff",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-background": "#0b1c30",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "on-primary-fixed": "#131b2e",
+                    "on-surface-variant": "#45464d",
+                    "surface-container-highest": "#d3e4fe",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#818486",
+                    "on-secondary-fixed": "#002113",
+                    "surface-dim": "#cbdbf5",
+                    "surface-container-low": "#eff4ff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-container": "#7c839b",
+                    "tertiary-fixed": "#e0e3e5",
+                    "on-surface": "#0b1c30",
+                    "tertiary": "#000000",
+                    "on-error": "#ffffff",
+                    "surface-container": "#e5eeff",
+                    "surface-variant": "#d3e4fe",
+                    "on-secondary-container": "#00714d",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#213145",
+                    "surface": "#f8f9ff",
+                    "surface-tint": "#565e74",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#6cf8bb",
+                    "outline": "#76777d",
+                    "inverse-primary": "#bec6e0",
+                    "primary": "#000000",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#c6c6cd",
+                    "tertiary-container": "#191c1e",
+                    "inverse-on-surface": "#eaf1ff",
+                    "primary-container": "#131b2e",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#dae2fd",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-secondary-fixed-variant": "#005236",
+                    "background": "#f8f9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "1rem",
+                    "container-margin": "1rem",
+                    "stack-sm": "0.5rem",
+                    "safe-area-bottom": "2rem",
+                    "stack-lg": "2rem",
+                    "gutter": "1rem"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "data-display": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "data-display": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "500"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(8px);
+        border: 1px solid #E2E8F0;
+      }
+      .chart-container {
+        mask-image: linear-gradient(to top, transparent 0%, black 100%);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased mb-24 md:mb-0">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-surface dark:bg-background border-b border-outline-variant dark:border-outline flex justify-between items-center px-container-margin py-stack-sm w-full">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a confident male executive in a minimalist studio setting. The lighting is soft and flattering, emphasizing a clean-cut and trustworthy appearance. The background is a soft, neutral grey-blue gradient that aligns with the corporate modern aesthetic of Stature Finance. The overall mood is sophisticated and reliable." src="https://lh3.googleusercontent.com/aida/AP1WRLvSs_DsgTB9FGvwSlsZ8OP6dcqqgZG_ITLE5-5SS_lrk7zpKkcmSu5CA3hE7G0HfZsK8gi0tiltJB3M823AgszLL9NF3aSPJFKCeNq0eVDQdeAZ-hGhVLiKkyjyBlCagdHgK7qYUAFEmILBpIrnLq7Q5-NDCFtj0I9VgoKVcGV_38ObFLLJRUtksuRnxtMTkf1TD3_m8FGBtEMvXviW3V4bOErMUKD2BFMq75dbKZn0MRXE6iXn_kTyzTtg"/>
+</div>
+<h1 class="font-headline-md text-headline-md-mobile md:text-headline-md font-bold text-on-surface dark:text-surface-bright">Stature Finance</h1>
+</div>
+<button class="text-secondary dark:text-secondary-fixed hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="max-w-md mx-auto px-container-margin py-stack-md space-y-stack-lg">
+<!-- Total Balance & Growth Section -->
+<section class="space-y-stack-sm">
+<div class="flex justify-between items-end">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Total Balance</span>
+<h2 class="font-data-display text-data-display text-on-surface mt-1">124,592.18 <span class="text-sm text-on-surface-variant font-normal ml-1">USDT</span><div class="text-sm text-on-surface-variant/70 font-normal">≈ ₹1,04,65,743.12</div></h2>
+</div>
+<div class="flex items-center text-secondary mb-1">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span class="font-label-md text-label-md ml-1">+5.24%</span>
+</div>
+<div class="flex bg-surface-container-highest rounded-lg p-1 gap-1 border border-outline-variant"><button class="px-2 py-1 rounded-md bg-secondary text-white text-[10px] font-bold transition-colors">USDT</button><button class="px-2 py-1 rounded-md text-on-surface-variant text-[10px] font-bold hover:bg-surface-container-low transition-colors">INR</button></div></div>
+<!-- Sparkline Visual Area -->
+<div class="w-full h-32 relative overflow-hidden rounded-xl bg-surface-container-low chart-container border border-outline-variant/30">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 400 120">
+<path d="M0,100 Q40,80 80,90 T160,50 T240,70 T320,30 T400,20" fill="none" stroke="#006c49" stroke-linecap="round" stroke-width="3"></path>
+<defs>
+<lineargradient id="chartGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#006c49;stop-opacity:0.2"></stop>
+<stop offset="100%" style="stop-color:#006c49;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,100 Q40,80 80,90 T160,50 T240,70 T320,30 T400,20 V120 H0 Z" fill="url(#chartGradient)"></path>
+</svg>
+</div>
+</section>
+<!-- Compounding & Returns Bento -->
+<section class="grid grid-cols-2 gap-stack-md">
+<!-- Monthly Returns Card -->
+<div class="bg-primary-container p-stack-md rounded-xl space-y-2 border border-outline-variant">
+<span class="font-label-md text-label-md text-on-primary-container uppercase">Monthly Returns</span>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-primary-fixed">5.0%</span>
+<span class="font-label-md text-label-md text-on-primary-container">Fixed</span>
+</div>
+<p class="text-[10px] leading-tight text-on-primary-container/80">Guaranteed yield calculated on monthly average balance.</p>
+</div>
+<!-- Compounding Toggle Card -->
+<div class="bg-surface-container-highest p-stack-md rounded-xl flex flex-col justify-between border border-outline-variant">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant">Auto-Compound</span>
+<span class="material-symbols-outlined text-secondary" data-icon="sync">sync</span>
+</div>
+<div class="flex items-center justify-between mt-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+<span class="font-label-md text-label-md text-secondary font-bold">ON</span>
+</div>
+</div>
+</section>
+<!-- Withdrawal Lock-in Timer -->
+<section class="bg-surface-container border border-outline-variant rounded-xl p-stack-md flex items-center gap-stack-md shadow-sm">
+<div class="w-12 h-12 bg-on-background/5 rounded-full flex items-center justify-center relative overflow-hidden">
+<svg class="absolute inset-0 w-full h-full -rotate-90">
+<circle class="text-outline-variant" cx="24" cy="24" fill="transparent" r="22" stroke="currentColor" stroke-width="3"></circle>
+<circle class="text-secondary" cx="24" cy="24" fill="transparent" r="22" stroke="currentColor" stroke-dasharray="138" stroke-dashoffset="40" stroke-width="3"></circle>
+</svg>
+<span class="material-symbols-outlined text-on-surface" data-icon="lock_clock">lock_clock</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<span class="font-headline-md text-headline-md-mobile text-on-surface">14d 08h 22m</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Lock-in</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant/70 mt-1">Next withdrawal window opens in Oct 24.</p>
+</div>
+</section>
+<!-- Active Investments List -->
+<section class="space-y-stack-md">
+<div class="flex justify-between items-center px-1">
+<h3 class="font-headline-md text-headline-md-mobile text-on-surface">Active Portfolios</h3>
+<button class="text-secondary font-label-md text-label-md">View All</button>
+</div>
+<div class="space-y-stack-sm">
+<!-- Investment Item 1 -->
+<div class="flex items-center justify-between p-stack-md bg-surface border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="account_balance">account_balance</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md-mobile text-on-surface">S&amp;P 500 Index</p>
+<p class="text-[11px] text-on-surface-variant">Core Stability Portfolio</p>
+</div>
+</div>
+<div class="text-right"><p class="font-body-md text-body-md font-bold text-on-surface">82,410.00 <span class="text-[10px] font-normal">USDT</span></p><p class="text-[10px] text-on-surface-variant/70">₹69,22,440</p><p class="text-[11px] text-secondary">+12.4% YTD</p></div>
+</div>
+<!-- Investment Item 2 -->
+<div class="flex items-center justify-between p-stack-md bg-surface border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface" data-icon="token">token</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md-mobile text-on-surface">Global Tech</p>
+<p class="text-[11px] text-on-surface-variant">Growth &amp; Innovation</p>
+</div>
+</div>
+<div class="text-right"><p class="font-body-md text-body-md font-bold text-on-surface">42,182.18 <span class="text-[10px] font-normal">USDT</span></p><p class="text-[10px] text-on-surface-variant/70">₹35,43,303</p><p class="text-[11px] text-secondary">+18.2% YTD</p></div>
+</div>
+</div>
+</section>
+<!-- Quick Actions Grid -->
+<section class="grid grid-cols-4 gap-4 pb-12">
+<button class="flex flex-col items-center gap-2 active:scale-95 transition-transform" onclick="window.location.href='/deposit'">
+<div class="w-12 h-12 bg-secondary text-white rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">Deposit</span>
+</button>
+<button class="flex flex-col items-center gap-2 active:scale-95 transition-transform">
+<div class="w-12 h-12 bg-on-background text-white rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="vertical_align_bottom">vertical_align_bottom</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">Withdraw</span>
+</button>
+<button class="flex flex-col items-center gap-2 active:scale-95 transition-transform">
+<div class="w-12 h-12 bg-surface-container-highest text-on-surface rounded-full flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined" data-icon="swap_horiz">swap_horiz</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">Swap</span>
+</button>
+<button class="flex flex-col items-center gap-2 active:scale-95 transition-transform">
+<div class="w-12 h-12 bg-surface-container-highest text-on-surface rounded-full flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+</div>
+<span class="text-[10px] font-bold uppercase text-on-surface-variant">History</span>
+</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center bg-surface dark:bg-background pb-safe-area-bottom px-gutter z-50 h-16 shadow-md border-t border-outline-variant dark:border-outline">
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed font-bold active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Invest</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group_add">group_add</span>
+<span class="font-label-md text-label-md">Referrals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+<!-- Success Message Micro-interaction -->
+<div class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-on-background text-white px-6 py-3 rounded-full font-label-md text-label-md shadow-lg opacity-0 pointer-events-none transition-all duration-300" id="toast">
+        Compounding successfully enabled
+    </div>
+<script>
+        const toggle = document.querySelector('input[type="checkbox"]');
+        const toast = document.getElementById('toast');
+        
+        toggle.addEventListener('change', () => {
+            const status = toggle.checked ? 'enabled' : 'disabled';
+            const color = toggle.checked ? 'text-secondary' : 'text-on-surface-variant';
+            const text = toggle.checked ? 'ON' : 'OFF';
+            
+            toggle.closest('div').querySelector('span').innerText = text;
+            toggle.closest('div').querySelector('span').className = `font-label-md text-label-md ${color} font-bold`;
+            
+            toast.innerText = `Compounding successfully ${status}`;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2500);
+        });
+    </script>
+</body></html>

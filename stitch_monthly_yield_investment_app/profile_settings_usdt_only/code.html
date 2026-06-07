@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f8f9ff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#e0e3e5",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#bec6e0",
+                    "inverse-on-surface": "#eaf1ff",
+                    "outline": "#76777d",
+                    "surface-tint": "#565e74",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "tertiary": "#000000",
+                    "secondary": "#006c49",
+                    "outline-variant": "#c6c6cd",
+                    "primary": "#000000",
+                    "on-surface-variant": "#45464d",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#213145",
+                    "tertiary-container": "#191c1e",
+                    "surface-container": "#e5eeff",
+                    "secondary-container": "#6cf8bb",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#dae2fd",
+                    "on-tertiary-fixed": "#191c1e",
+                    "surface-container-high": "#dce9ff",
+                    "surface-container-low": "#eff4ff",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-bright": "#f8f9ff",
+                    "on-primary-fixed": "#131b2e",
+                    "on-secondary-container": "#00714d",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#0b1c30",
+                    "surface-dim": "#cbdbf5",
+                    "on-secondary-fixed": "#002113",
+                    "background": "#f8f9ff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#d3e4fe",
+                    "on-tertiary-container": "#818486",
+                    "on-surface": "#0b1c30",
+                    "on-primary-container": "#7c839b",
+                    "primary-container": "#131b2e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "safe-area-bottom": "2rem",
+                    "stack-sm": "0.5rem",
+                    "gutter": "1rem",
+                    "stack-lg": "2rem",
+                    "container-margin": "1rem",
+                    "stack-md": "1rem"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "data-display": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "data-display": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid #E2E8F0; }
+        .shadow-soft { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant flex justify-between items-center px-gutter h-16">
+<button class="material-symbols-outlined text-secondary hover:bg-surface-container-low transition-colors p-2 rounded-full">arrow_back</button>
+<h1 class="font-headline-md text-headline-md text-primary">Profile</h1>
+<button class="material-symbols-outlined text-secondary hover:bg-surface-container-low transition-colors p-2 rounded-full">settings</button>
+</header>
+<main class="mt-20 px-gutter max-w-2xl mx-auto space-y-stack-lg">
+<!-- Hero Profile Section -->
+<section class="flex flex-col items-center pt-4">
+<div class="relative mb-4">
+<div class="w-24 h-24 rounded-full border-4 border-secondary-container overflow-hidden shadow-soft">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a modern financial executive with a friendly expression. He is wearing a minimalist navy blue sweater, set against a clean, softly lit architectural background with natural lighting. The style is high-end, corporate modern, and exudes a sense of stable reliability and quiet confidence." src="https://lh3.googleusercontent.com/aida/AP1WRLu3YN87YRog3PqKnQ8rsbexri-aTPRTWiDm8ACl-Jek-7cbDcr7KTC6ZWTqe-QPvMZB11dqpRKjxx6shDMMZI9591gKyKCS4GxJUkFAeohO3b0Sr-HoPJ6eiZzQ0Ys4M_JuzfewKD52xryfHQMAAh6M8Mk27a_IxFVBoBO-s-GOoxbp5NTSHv_IsAtz9C-9AluDeBilDPSvRCpUk0e_vrnKD0_ytjlZY8qpfx3lftmNoCoz5WcTEzmJvoio"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-secondary rounded-full p-1 border-2 border-white">
+<span class="material-symbols-outlined text-white text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Arjun Sharma</h2>
+<div class="flex items-center gap-1 mt-1">
+<span class="text-secondary font-label-md text-label-md">KYC Verified</span>
+</div>
+</section>
+<!-- Account Settings -->
+<div class="space-y-stack-sm">
+<h3 class="font-label-md text-label-md text-on-surface-variant px-2">ACCOUNT SETTINGS</h3>
+<div class="bg-surface-container-lowest rounded-xl shadow-soft divide-y divide-outline-variant">
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors rounded-t-xl group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary p-2 bg-secondary-container rounded-lg">person</span>
+<div class="text-left">
+<p class="font-headline-md text-body-md font-semibold text-primary">Personal Info</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Manage your identity and details</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-active:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors rounded-b-xl group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary p-2 bg-secondary-container rounded-lg">account_balance</span>
+<div class="text-left">
+<p class="font-headline-md text-body-md font-semibold text-primary">Linked Bank Account</p>
+<p class="font-label-md text-label-md text-on-surface-variant">HDFC Bank •••• 4492</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-active:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Security -->
+<div class="space-y-stack-sm">
+<h3 class="font-label-md text-label-md text-on-surface-variant px-2">SECURITY</h3>
+<div class="bg-surface-container-lowest rounded-xl shadow-soft divide-y divide-outline-variant">
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors rounded-t-xl group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary p-2 bg-secondary-container rounded-lg">lock</span>
+<p class="font-headline-md text-body-md font-semibold text-primary">Change Password</p>
+</div>
+<span class="material-symbols-outlined text-outline group-active:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<div class="w-full flex items-center justify-between p-4">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary p-2 bg-secondary-container rounded-lg">fingerprint</span>
+<p class="font-headline-md text-body-md font-semibold text-primary">Biometric Login</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors rounded-b-xl group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary p-2 bg-secondary-container rounded-lg">verified_user</span>
+<div class="text-left">
+<p class="font-headline-md text-body-md font-semibold text-primary">2-Factor Authentication</p>
+<p class="font-label-md text-label-md text-on-surface-variant">Recommended for high security</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-active:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Preferences -->
+<div class="space-y-stack-sm">
+<h3 class="font-label-md text-label-md text-on-surface-variant px-2">PREFERENCES</h3>
+<div class="bg-surface-container-lowest rounded-xl shadow-soft divide-y divide-outline-variant">
+<div class="w-full flex items-center justify-between p-4">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary p-2 bg-secondary-container rounded-lg">payments</span>
+<p class="font-headline-md text-body-md font-semibold text-primary">Default Currency</p>
+</div>
+<select class="bg-transparent font-label-md text-label-md text-secondary border-none focus:ring-0 cursor-pointer">
+<option>USDT</option>
+</select>
+</div>
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors rounded-b-xl group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary p-2 bg-secondary-container rounded-lg">notifications</span>
+<p class="font-headline-md text-body-md font-semibold text-primary">Notifications</p>
+</div>
+<span class="material-symbols-outlined text-outline group-active:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Information -->
+<div class="space-y-stack-sm">
+<h3 class="font-label-md text-label-md text-on-surface-variant px-2">INFORMATION</h3>
+<div class="bg-surface-container-lowest rounded-xl shadow-soft divide-y divide-outline-variant">
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors rounded-t-xl">
+<p class="font-headline-md text-body-md font-semibold text-primary">Terms of Service</p>
+<span class="material-symbols-outlined text-outline">open_in_new</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors rounded-b-xl">
+<p class="font-headline-md text-body-md font-semibold text-primary">Privacy Policy</p>
+<span class="material-symbols-outlined text-outline">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- Logout Button -->
+<div class="pt-4">
+<button class="w-full py-4 px-6 bg-surface-container-lowest border border-error/20 text-error font-headline-md text-body-md font-bold rounded-xl active:scale-95 transition-all shadow-soft flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">logout</span>
+                Log Out
+            </button>
+<p class="text-center font-label-md text-label-md text-on-surface-variant mt-6 mb-8">Stature Finance v2.4.1 (2024)</p>
+</div>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface border-t border-outline-variant flex justify-around items-center px-gutter py-2 pb-safe-area-bottom">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-lg">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Portfolio</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-lg">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-md text-label-md">Invest</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-lg">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-md text-label-md">Market</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary font-bold hover:bg-surface-container-low transition-colors p-2 rounded-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple micro-interaction for list items
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.classList.add('opacity-80');
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.classList.remove('opacity-80');
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.classList.remove('opacity-80');
+            });
+        });
+    </script>
+</body></html>

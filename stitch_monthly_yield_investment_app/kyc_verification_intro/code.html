@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+        }
+        .trust-shadow {
+            shadow-offset: 0px 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#213145",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#bec6e0",
+                        "on-background": "#0b1c30",
+                        "background": "#f8f9ff",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-high": "#dce9ff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface": "#f8f9ff",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-surface": "#0b1c30",
+                        "surface-container": "#e5eeff",
+                        "outline-variant": "#c6c6cd",
+                        "on-secondary-container": "#00714d",
+                        "outline": "#76777d",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary": "#000000",
+                        "on-primary-fixed": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#818486",
+                        "secondary-container": "#6cf8bb",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary-container": "#191c1e",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface-tint": "#565e74",
+                        "on-primary-container": "#7c839b",
+                        "secondary": "#006c49",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-fixed": "#e0e3e5",
+                        "primary-fixed-dim": "#bec6e0",
+                        "primary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#131b2e",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-secondary-fixed-variant": "#005236",
+                        "surface-dim": "#cbdbf5",
+                        "primary-fixed": "#dae2fd",
+                        "secondary-fixed": "#6ffbbe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "1rem",
+                        "safe-area-bottom": "2rem",
+                        "stack-lg": "2rem",
+                        "stack-sm": "0.5rem",
+                        "gutter": "1rem",
+                        "container-margin": "1rem"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "data-display": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "data-display": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col items-center">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface dark:bg-background border-b border-outline-variant dark:border-outline z-50">
+<div class="flex justify-between items-center px-container-margin py-stack-sm w-full max-w-md mx-auto">
+<div class="flex items-center gap-stack-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">arrow_back</span>
+</div>
+<span class="font-headline-md text-headline-md-mobile font-bold text-on-surface dark:text-surface-bright">Stature Finance</span>
+</div>
+<div class="flex items-center gap-stack-md">
+<span class="material-symbols-outlined text-secondary dark:text-secondary-fixed">notifications</span>
+<div class="w-8 h-8 rounded-full bg-outline-variant overflow-hidden border border-outline">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLu2wNb_iRrI1hHUHS4B_9-Al-1cj9yLw3VwMgcCKniFlq7ALH9a_QflIF2XQOK05Ka-hST_CICm0t605nIEcejL3EVxfHpnTjpJNJXwJm3G8fFp8zJu9xcfsM24z8ZCTecaQvYPvkPKgGptf8A01LcRoPTVg8eriSVtP-gUhTsvj6KueLwB4D3DEiLh9DtHdS2CRO0cfrkXuDYvQ4CaPqBZJFvSUYCzlqfJw4Bkgmt-5xR455D_N-vladU"/>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow w-full max-w-md px-container-margin py-stack-lg flex flex-col gap-stack-lg">
+<!-- Hero Section -->
+<section class="flex flex-col items-center text-center gap-stack-sm">
+<div class="relative w-24 h-24 mb-stack-sm">
+<div class="absolute inset-0 bg-secondary/10 rounded-full animate-pulse"></div>
+<div class="relative w-24 h-24 rounded-full bg-surface-container flex items-center justify-center border border-secondary/20">
+<span class="material-symbols-outlined text-secondary text-[48px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Verify Your Identity</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[280px]">To ensure the security of your account and comply with financial regulations, we need a few details.</p>
+</section>
+<!-- Estimated Time Chip -->
+<div class="self-center flex items-center gap-stack-sm bg-surface-container px-4 py-2 rounded-full border border-outline-variant/30">
+<span class="material-symbols-outlined text-on-secondary-container text-[18px]">schedule</span>
+<span class="font-label-md text-label-md text-on-secondary-container">Estimated time: 2 mins</span>
+</div>
+<!-- Requirement List (Bento-lite Cards) -->
+<section class="flex flex-col gap-stack-md">
+<h2 class="font-label-md text-label-md text-outline uppercase tracking-widest ml-1">Required Documents</h2>
+<div class="flex flex-col gap-stack-sm">
+<!-- Item 1 -->
+<div class="glass-card trust-shadow rounded-xl p-stack-md flex items-center gap-stack-md transition-transform active:scale-[0.98]">
+<div class="w-12 h-12 rounded-lg bg-secondary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[24px]">badge</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-[16px] text-on-surface">Government ID</h3>
+<p class="font-body-md text-[13px] text-on-surface-variant">Passport, Driver's License, or National ID</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+<!-- Item 2 -->
+<div class="glass-card trust-shadow rounded-xl p-stack-md flex items-center gap-stack-md transition-transform active:scale-[0.98]">
+<div class="w-12 h-12 rounded-lg bg-secondary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[24px]">face</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-[16px] text-on-surface">Live Selfie</h3>
+<p class="font-body-md text-[13px] text-on-surface-variant">A quick photo to verify it's really you</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+<!-- Item 3 -->
+<div class="glass-card trust-shadow rounded-xl p-stack-md flex items-center gap-stack-md transition-transform active:scale-[0.98]">
+<div class="w-12 h-12 rounded-lg bg-secondary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[24px]">home_pin</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-[16px] text-on-surface">Proof of Address</h3>
+<p class="font-body-md text-[13px] text-on-surface-variant">Utility bill or bank statement (last 3 months)</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Trust Indicator -->
+<section class="bg-surface-container-low rounded-xl p-stack-md flex items-start gap-stack-md border border-outline-variant/20">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">lock</span>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                Your data is encrypted with bank-level 256-bit security. We never share your personal documents with third parties.
+            </p>
+</section>
+<!-- Footer Visual -->
+<div class="w-full h-32 relative overflow-hidden rounded-2xl">
+<img class="w-full h-full object-cover opacity-80 mix-blend-multiply grayscale hover:grayscale-0 transition-all duration-700" data-alt="A high-fidelity digital rendering of a sleek, dark metallic vault handle against a backdrop of glowing emerald green data patterns. The scene is lit with sophisticated, cinematic top-down lighting, creating a professional and secure atmosphere for a modern financial technology platform. The aesthetic is clean, corporate, and minimalist, emphasizing trust and advanced digital security through sharp focus and a high-contrast color palette." src="https://lh3.googleusercontent.com/aida/AP1WRLu_Lv4Nntd3etO06anAS8sAzq_hkf5m-IQ2VhbYmlZOdiM92TEfAfBmlzXuMXiSfU9JLukc6KLQCqG5VM7-1ieUQK0hY-1mm4YbvOVN7RvjjbGl5ArteDYqJBwmPFfyqA0LrhFiC_3srXUWOW4AoXza0JKa7nPXsdV4H7kxvWwJuPu3CrTx82ZEnU4UIP-B-TVUBTIH4Qt3NwtjYITwr9BJ1pp6BIVjPvLXGVh8XRj26-3-PRsasb5VnCD0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+</main>
+<!-- Bottom Action Area -->
+<div class="w-full max-w-md sticky bottom-0 bg-background/80 backdrop-blur-md p-container-margin pb-safe-area-bottom">
+<button class="w-full h-[52px] bg-secondary text-on-secondary rounded-xl font-headline-md text-[16px] flex items-center justify-center gap-stack-sm shadow-lg active:scale-95 transition-transform">
+            Start Verification
+            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<p class="text-center mt-stack-md font-label-md text-outline">
+            By continuing, you agree to our <a class="underline text-on-surface" href="#">Identity Policy</a>
+</p>
+</div>
+<!-- Hidden Bottom Nav Suppression Logic: This is a task-focused screen, so full Nav is suppressed as per 'Relevance Check' rules -->
+<script>
+        // Micro-interaction for list items
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const ripple = document.createElement('div');
+                ripple.className = 'absolute inset-0 bg-secondary/5 rounded-xl pointer-events-none opacity-0 transition-opacity duration-300';
+                card.appendChild(ripple);
+                setTimeout(() => ripple.classList.add('opacity-100'), 10);
+                setTimeout(() => ripple.classList.remove('opacity-100'), 500);
+            });
+        });
+    </script>
+</body></html>

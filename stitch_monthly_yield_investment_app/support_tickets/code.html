@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>My Support Tickets - Stature Finance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#000000",
+                    "on-primary-fixed": "#131b2e",
+                    "outline-variant": "#c6c6cd",
+                    "tertiary-fixed": "#e0e3e5",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "surface-tint": "#565e74",
+                    "surface-variant": "#d3e4fe",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "secondary": "#006c49",
+                    "on-surface": "#0b1c30",
+                    "surface-container": "#e5eeff",
+                    "on-background": "#0b1c30",
+                    "surface-dim": "#cbdbf5",
+                    "secondary-fixed": "#6ffbbe",
+                    "primary-fixed": "#dae2fd",
+                    "outline": "#76777d",
+                    "secondary-container": "#6cf8bb",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "on-tertiary-container": "#818486",
+                    "tertiary-container": "#191c1e",
+                    "inverse-primary": "#bec6e0",
+                    "background": "#f8f9ff",
+                    "surface": "#f8f9ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-bright": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "on-tertiary-fixed": "#191c1e",
+                    "on-secondary-container": "#00714d",
+                    "on-secondary-fixed": "#002113",
+                    "surface-container-low": "#eff4ff",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary": "#ffffff",
+                    "primary-container": "#131b2e",
+                    "on-primary-container": "#7c839b",
+                    "inverse-surface": "#213145",
+                    "primary": "#000000",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#45464d",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "0.5rem",
+                    "stack-md": "1rem",
+                    "gutter": "1rem",
+                    "stack-lg": "2rem",
+                    "safe-area-bottom": "2rem",
+                    "container-margin": "1rem"
+            },
+            "fontFamily": {
+                    "data-display": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "data-display": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-shadow {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+        .ticket-card:active {
+            transform: scale(0.98);
+            transition: transform 0.1s ease;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant px-gutter h-16 flex justify-between items-center">
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-low transition-colors p-2 rounded-full active:opacity-80 active:scale-95">
+<span class="material-symbols-outlined text-secondary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Profile</h1>
+</div>
+<button class="hover:bg-surface-container-low transition-colors p-2 rounded-full active:opacity-80 active:scale-95">
+<span class="material-symbols-outlined text-secondary">settings</span>
+</button>
+</header>
+<main class="pt-24 px-gutter max-w-2xl mx-auto">
+<!-- Header Info -->
+<section class="mb-stack-lg">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Support Tickets</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Track your recent requests and technical inquiries.</p>
+</section>
+<!-- Stats Grid (Bento Style) -->
+<div class="grid grid-cols-2 gap-stack-md mb-stack-lg">
+<div class="bg-surface-container-lowest border border-outline-variant p-stack-md rounded-xl custom-shadow">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">OPEN TICKETS</p>
+<p class="font-data-display text-data-display text-secondary">02</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-stack-md rounded-xl custom-shadow">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">TOTAL SOLVED</p>
+<p class="font-data-display text-data-display text-on-surface">14</p>
+</div>
+</div>
+<!-- Support Actions -->
+<div class="mb-stack-lg">
+<button class="w-full h-[52px] bg-secondary text-on-primary font-body-lg text-body-lg rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition-opacity active:scale-[0.98]">
+<span class="material-symbols-outlined">add_circle</span>
+                Create New Ticket
+            </button>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-2 mb-stack-md overflow-x-auto pb-2 no-scrollbar">
+<span class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-full font-label-md text-label-md">All</span>
+<span class="px-4 py-1.5 bg-surface-container border border-outline-variant text-on-surface-variant rounded-full font-label-md text-label-md">Open</span>
+<span class="px-4 py-1.5 bg-surface-container border border-outline-variant text-on-surface-variant rounded-full font-label-md text-label-md">Pending</span>
+<span class="px-4 py-1.5 bg-surface-container border border-outline-variant text-on-surface-variant rounded-full font-label-md text-label-md">Resolved</span>
+</div>
+<!-- Ticket List -->
+<div class="space-y-stack-md">
+<!-- Ticket 1 (Open) -->
+<div class="ticket-card bg-surface-container-lowest border border-outline-variant p-stack-md rounded-xl custom-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant">ID: #SF-82931</span>
+<span class="px-2 py-0.5 bg-secondary/10 text-secondary rounded font-label-md text-label-md uppercase">Open</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Withdrawal limit inquiry</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-2">I am trying to increase my daily withdrawal limit for the corporate account. I have already uploaded the necessary business documents...</p>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">calendar_today</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Oct 24, 2023</span>
+</div>
+<div class="flex -space-x-2">
+<img class="w-6 h-6 rounded-full border-2 border-surface shadow-sm" data-alt="A professional customer support representative with a friendly expression, wearing a modern headset in a brightly lit, minimalist corporate office environment. The style is clean and high-end, focusing on trust and professional service for a financial institution." src="https://lh3.googleusercontent.com/aida/AP1WRLsNMrJ_kphudKKJ_JKAYQNCUePM75QQelRtFEJtCA5_UaMcSmO_UvxmwymByROiYmt4PvOyG69r9FRfr0WtaWflumu9DprwLOP0Mt3bMmiHFCzeAY_6IT3JJP1pmbQNKbQizeWWQeE2tgTUwkB7Z5QiC3YZwwfxIoTL0vgRYNpzJlWGldHazYlIv0yCZBb3QgWiz3m36asDnyXepw1fYeOE8YWxtPrRBzh0JGfEN58UfJYuTtNKF095XUzl"/>
+</div>
+</div>
+</div>
+<!-- Ticket 2 (Pending) -->
+<div class="ticket-card bg-surface-container-lowest border border-outline-variant p-stack-md rounded-xl custom-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant">ID: #SF-82440</span>
+<span class="px-2 py-0.5 bg-primary-container text-on-primary-container rounded font-label-md text-label-md uppercase">Pending</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Portfolio sync error</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-2">My external brokerage account is not syncing with the Stature Finance dashboard. It shows 'Authentication Error' despite correct credentials.</p>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">calendar_today</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Oct 22, 2023</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant italic">Awaiting response</span>
+</div>
+</div>
+<!-- Ticket 3 (Resolved) -->
+<div class="ticket-card bg-surface-container-lowest border border-outline-variant p-stack-md rounded-xl custom-shadow cursor-pointer opacity-75">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant">ID: #SF-81102</span>
+<span class="px-2 py-0.5 bg-outline-variant text-on-surface-variant rounded font-label-md text-label-md uppercase">Resolved</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-1">Tax statement 2022</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-2">Requesting a consolidated tax certificate for the previous fiscal year for auditing purposes.</p>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant/30">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">calendar_today</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Sep 15, 2023</span>
+</div>
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Help Center Link -->
+<div class="mt-stack-lg p-stack-md bg-surface-container-low rounded-xl border border-dashed border-outline-variant text-center">
+<p class="font-body-md text-body-md text-on-surface-variant mb-3">Can't find what you're looking for?</p>
+<a class="font-label-md text-label-md text-secondary uppercase tracking-wider font-bold" href="#">Visit Help Center</a>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface border-t border-outline-variant flex justify-around items-center px-gutter py-2 pb-safe-area-bottom">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors px-4 py-1 rounded-lg">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Portfolio</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors px-4 py-1 rounded-lg">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-md text-label-md">Invest</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors px-4 py-1 rounded-lg">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-md text-label-md">Market</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary font-bold hover:bg-surface-container-low transition-colors px-4 py-1 rounded-lg">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+</nav>
+<script>
+        // Simple interactive effect for ticket cards
+        document.querySelectorAll('.ticket-card').forEach(card => {
+            card.addEventListener('click', () => {
+                // Future expansion: Navigate to ticket details
+                console.log('Navigating to ticket details...');
+            });
+        });
+
+        // Pull to refresh simulation or other micro-interactions can go here
+    </script>
+</body></html>

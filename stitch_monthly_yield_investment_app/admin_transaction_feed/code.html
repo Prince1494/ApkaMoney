@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Panel - Transactions Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-container-highest": "#d3e4fe",
+                    "tertiary-fixed": "#e0e3e5",
+                    "on-background": "#0b1c30",
+                    "secondary": "#006c49",
+                    "secondary-container": "#6cf8bb",
+                    "primary-container": "#131b2e",
+                    "primary-fixed": "#dae2fd",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-tertiary-container": "#818486",
+                    "outline-variant": "#c6c6cd",
+                    "on-tertiary-fixed": "#191c1e",
+                    "inverse-surface": "#213145",
+                    "surface-dim": "#cbdbf5",
+                    "on-secondary-fixed-variant": "#005236",
+                    "outline": "#76777d",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#bec6e0",
+                    "primary": "#000000",
+                    "surface-container": "#e5eeff",
+                    "surface-container-low": "#eff4ff",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#7c839b",
+                    "on-surface-variant": "#45464d",
+                    "background": "#f8f9ff",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#000000",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-tint": "#565e74",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "surface-bright": "#f8f9ff",
+                    "on-secondary-fixed": "#002113",
+                    "tertiary-container": "#191c1e",
+                    "surface-variant": "#d3e4fe",
+                    "surface-container-high": "#dce9ff",
+                    "surface": "#f8f9ff",
+                    "on-surface": "#0b1c30",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "2rem",
+                    "container-margin": "1rem",
+                    "gutter": "1rem",
+                    "stack-sm": "0.5rem",
+                    "safe-area-bottom": "2rem",
+                    "stack-md": "1rem"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "data-display": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "data-display": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .ledger-row:hover {
+            background-color: #f1f5f9;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant flex items-center px-container-margin h-16">
+<div class="flex items-center gap-4 w-full">
+<button class="material-symbols-outlined text-primary hover:bg-surface-container transition-colors p-2 rounded-full active:opacity-80">arrow_back</button>
+<h1 class="font-headline-md text-headline-md text-primary">Admin Panel</h1>
+<div class="ml-auto flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<span class="material-symbols-outlined text-on-surface-variant">filter_list</span>
+</div>
+</div>
+</header>
+<main class="px-container-margin pt-stack-md space-y-stack-lg max-w-7xl mx-auto">
+<!-- Dashboard Summary Stats (Glassmorphism inspired) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md shadow-sm">
+<div class="flex justify-between items-start mb-stack-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">TOTAL DEPOSITS (24H)</span>
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+</div>
+<div class="font-data-display text-data-display">₹42,80,500</div>
+<div class="mt-2 flex items-center gap-1 text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+                    12.5% vs yesterday
+                </div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md shadow-sm">
+<div class="flex justify-between items-start mb-stack-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">WITHDRAWALS</span>
+<span class="material-symbols-outlined text-error">trending_down</span>
+</div>
+<div class="font-data-display text-data-display">₹12,45,200</div>
+<div class="mt-2 flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px]">history</span>
+                    Normal volume
+                </div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md shadow-sm">
+<div class="flex justify-between items-start mb-stack-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">COMPOUNDING EVENTS</span>
+<span class="material-symbols-outlined text-primary">auto_graph</span>
+</div>
+<div class="font-data-display text-data-display">842 Events</div>
+<div class="mt-2 flex items-center gap-1 text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px]">add_task</span>
+                    System automated
+                </div>
+</div>
+</section>
+<!-- Main Ledger Table -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h2 class="font-headline-md text-headline-md text-primary">Global Transaction Feed</h2>
+<div class="flex gap-2">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg hover:opacity-90 transition-opacity">Export CSV</button>
+</div>
+</div>
+<div class="overflow-x-auto hide-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">TIMESTAMP</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">USER ID</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">TYPE</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">AMOUNT (INR)</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">USDT EQUIV.</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant text-center">STATUS</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant text-right">ACTION</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Ledger Entry 1 -->
+<tr class="ledger-row transition-colors">
+<td class="px-4 py-4 font-body-md text-body-md whitespace-nowrap">
+                                Oct 24, 14:22:10
+                            </td>
+<td class="px-4 py-4 font-body-md text-body-md text-primary-fixed-dim">
+                                #USR-9921
+                            </td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">south_west</span>
+<span class="font-label-md text-label-md">DEPOSIT</span>
+</div>
+</td>
+<td class="px-4 py-4 font-headline-md text-headline-md text-[16px]">
+                                ₹85,000.00
+                            </td>
+<td class="px-4 py-4 font-body-md text-body-md text-on-surface-variant">
+                                1,024.10 USDT
+                            </td>
+<td class="px-4 py-4 text-center">
+<span class="bg-secondary-container text-on-secondary-container font-label-md text-[10px] px-2 py-1 rounded-full uppercase">Completed</span>
+</td>
+<td class="px-4 py-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">more_vert</span>
+</td>
+</tr>
+<!-- Ledger Entry 2 -->
+<tr class="ledger-row transition-colors">
+<td class="px-4 py-4 font-body-md text-body-md whitespace-nowrap">
+                                Oct 24, 14:15:45
+                            </td>
+<td class="px-4 py-4 font-body-md text-body-md text-primary-fixed-dim">
+                                #USR-4410
+                            </td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error text-[18px]">north_east</span>
+<span class="font-label-md text-label-md">WITHDRAWAL</span>
+</div>
+</td>
+<td class="px-4 py-4 font-headline-md text-headline-md text-[16px]">
+                                ₹12,500.00
+                            </td>
+<td class="px-4 py-4 font-body-md text-body-md text-on-surface-variant">
+                                150.60 USDT
+                            </td>
+<td class="px-4 py-4 text-center">
+<span class="bg-surface-container-highest text-on-surface-variant font-label-md text-[10px] px-2 py-1 rounded-full uppercase">Pending</span>
+</td>
+<td class="px-4 py-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">more_vert</span>
+</td>
+</tr>
+<!-- Ledger Entry 3 -->
+<tr class="ledger-row transition-colors">
+<td class="px-4 py-4 font-body-md text-body-md whitespace-nowrap">
+                                Oct 24, 13:58:12
+                            </td>
+<td class="px-4 py-4 font-body-md text-body-md text-primary-fixed-dim">
+                                #USR-8822
+                            </td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">sync</span>
+<span class="font-label-md text-label-md">COMPOUND</span>
+</div>
+</td>
+<td class="px-4 py-4 font-headline-md text-headline-md text-[16px]">
+                                ₹2,104.50
+                            </td>
+<td class="px-4 py-4 font-body-md text-body-md text-on-surface-variant">
+                                25.35 USDT
+                            </td>
+<td class="px-4 py-4 text-center">
+<span class="bg-secondary-container text-on-secondary-container font-label-md text-[10px] px-2 py-1 rounded-full uppercase">Completed</span>
+</td>
+<td class="px-4 py-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">more_vert</span>
+</td>
+</tr>
+<!-- Ledger Entry 4 -->
+<tr class="ledger-row transition-colors">
+<td class="px-4 py-4 font-body-md text-body-md whitespace-nowrap">
+                                Oct 24, 13:45:00
+                            </td>
+<td class="px-4 py-4 font-body-md text-body-md text-primary-fixed-dim">
+                                #USR-1022
+                            </td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">south_west</span>
+<span class="font-label-md text-label-md">DEPOSIT</span>
+</div>
+</td>
+<td class="px-4 py-4 font-headline-md text-headline-md text-[16px]">
+                                ₹5,00,000.00
+                            </td>
+<td class="px-4 py-4 font-body-md text-body-md text-on-surface-variant">
+                                6,024.10 USDT
+                            </td>
+<td class="px-4 py-4 text-center">
+<span class="bg-error-container text-on-error-container font-label-md text-[10px] px-2 py-1 rounded-full uppercase">Failed</span>
+</td>
+<td class="px-4 py-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">more_vert</span>
+</td>
+</tr>
+<!-- Ledger Entry 5 -->
+<tr class="ledger-row transition-colors">
+<td class="px-4 py-4 font-body-md text-body-md whitespace-nowrap">
+                                Oct 24, 13:30:10
+                            </td>
+<td class="px-4 py-4 font-body-md text-body-md text-primary-fixed-dim">
+                                #USR-5561
+                            </td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">south_west</span>
+<span class="font-label-md text-label-md">DEPOSIT</span>
+</div>
+</td>
+<td class="px-4 py-4 font-headline-md text-headline-md text-[16px]">
+                                ₹1,20,000.00
+                            </td>
+<td class="px-4 py-4 font-body-md text-body-md text-on-surface-variant">
+                                1,445.78 USDT
+                            </td>
+<td class="px-4 py-4 text-center">
+<span class="bg-secondary-container text-on-secondary-container font-label-md text-[10px] px-2 py-1 rounded-full uppercase">Completed</span>
+</td>
+<td class="px-4 py-4 text-right">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">more_vert</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-surface-container-low border-t border-outline-variant flex justify-between items-center">
+<p class="font-label-md text-label-md text-on-surface-variant">Showing 1-10 of 1,244 entries</p>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded-md hover:bg-surface-container transition-colors material-symbols-outlined text-[18px]">chevron_left</button>
+<button class="p-2 border border-outline-variant rounded-md hover:bg-surface-container transition-colors material-symbols-outlined text-[18px]">chevron_right</button>
+</div>
+</div>
+</section>
+<!-- Fraud Alert / Hotlist Section -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md flex items-center gap-4">
+<div class="bg-error-container p-3 rounded-full">
+<span class="material-symbols-outlined text-error">priority_high</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary" style="font-size: 16px;">Flagged Transactions</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">3 high-volume withdrawals require manual approval.</p>
+</div>
+<button class="ml-auto font-label-md text-label-md text-primary underline">Review</button>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md flex items-center gap-4">
+<div class="bg-secondary-container p-3 rounded-full">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary" style="font-size: 16px;">Security Audit</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Last global ledger reconciliation: 24m ago.</p>
+</div>
+<button class="ml-auto font-label-md text-label-md text-primary underline">Logs</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-2 pb-safe-area-bottom bg-surface shadow-[0_-4px_12px_rgba(0,0,0,0.04)] z-50">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 duration-200">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 duration-200">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 duration-200">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-md text-label-md">Transactions</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-all cursor-pointer active:scale-95 duration-200">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+</nav>
+<script>
+        // Micro-interactions for ledger rows
+        document.querySelectorAll('.ledger-row').forEach(row => {
+            row.addEventListener('click', () => {
+                row.classList.toggle('bg-primary-container');
+                row.classList.toggle('text-on-primary-container');
+            });
+        });
+
+        // Simulating live updates with subtle glow
+        setInterval(() => {
+            const statusChips = document.querySelectorAll('.bg-secondary-container');
+            const randomChip = statusChips[Math.floor(Math.random() * statusChips.length)];
+            randomChip.classList.add('animate-pulse');
+            setTimeout(() => randomChip.classList.remove('animate-pulse'), 2000);
+        }, 5000);
+    </script>
+</body></html>

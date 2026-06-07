@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f8f9ff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#e0e3e5",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#bec6e0",
+                        "inverse-on-surface": "#eaf1ff",
+                        "outline": "#76777d",
+                        "surface-tint": "#565e74",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "tertiary": "#000000",
+                        "secondary": "#006c49",
+                        "outline-variant": "#c6c6cd",
+                        "primary": "#000000",
+                        "on-surface-variant": "#45464d",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "tertiary-container": "#191c1e",
+                        "surface-container": "#e5eeff",
+                        "secondary-container": "#6cf8bb",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#dae2fd",
+                        "on-tertiary-fixed": "#191c1e",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container-low": "#eff4ff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed": "#131b2e",
+                        "on-secondary-container": "#00714d",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed": "#002113",
+                        "background": "#f8f9ff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#d3e4fe",
+                        "on-tertiary-container": "#818486",
+                        "on-surface": "#0b1c30",
+                        "on-surface-variant": "#45464d",
+                        "on-tertiary-container": "#818486",
+                        "on-surface": "#0b1c30",
+                        "on-primary-container": "#7c839b",
+                        "primary-container": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "safe-area-bottom": "2rem",
+                        "stack-sm": "0.5rem",
+                        "gutter": "1rem",
+                        "stack-lg": "2rem",
+                        "container-margin": "1rem",
+                        "stack-md": "1rem"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "data-display": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "data-display": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #006c49;
+        }
+        .toggle-checkbox:checked + .toggle-label .toggle-dot {
+            transform: translateX(100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface sticky top-0 z-50 flex justify-between items-center w-full px-gutter h-16 border-b border-outline-variant">
+<button class="hover:bg-surface-container-low transition-colors p-2 rounded-full active:opacity-80 active:scale-95">
+<span class="material-symbols-outlined text-secondary" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary font-bold">Security</h1>
+<button class="hover:bg-surface-container-low transition-colors p-2 rounded-full active:opacity-80 active:scale-95">
+<span class="material-symbols-outlined text-secondary" data-icon="settings">settings</span>
+</button>
+</header>
+<main class="flex-grow px-gutter py-stack-lg max-w-md mx-auto w-full space-y-stack-lg">
+<!-- Withdrawal Lock Transparency Section -->
+<section class="space-y-stack-md">
+<h2 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Asset Protection</h2>
+<div class="glass-card rounded-xl p-gutter relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[64px]" data-icon="lock_clock">lock_clock</span>
+</div>
+<div class="flex items-center gap-stack-sm mb-stack-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="verified_user">verified_user</span>
+<span class="font-headline-md text-headline-md text-on-surface">Withdrawal Lock</span>
+</div>
+<p class="font-body-md text-on-surface-variant mb-stack-md">
+                    To prevent unauthorized access and money laundering, all new deposits are subject to a <span class="font-bold text-secondary">30-day security lock</span> before they can be withdrawn.
+                </p>
+<div class="space-y-stack-sm">
+<div class="flex justify-between items-end">
+<span class="font-label-md text-label-md text-on-surface-variant">Active Lock-in</span>
+<span class="font-data-display text-data-display text-secondary">$12,450.00</span>
+</div>
+<div class="w-full h-1 bg-tertiary-fixed rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-3/4 rounded-full"></div>
+</div>
+<div class="flex justify-between font-label-md text-label-md text-on-surface-variant">
+<span>Day 22 of 30</span>
+<span>Expires Oct 14</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Security Options -->
+<section class="space-y-stack-md">
+<h2 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Access Controls</h2>
+<!-- Change Password -->
+<button class="w-full flex items-center justify-between p-gutter bg-surface-container-lowest border border-outline-variant rounded-xl hover:bg-surface-container-low transition-colors group">
+<div class="flex items-center gap-stack-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface" data-icon="password">password</span>
+</div>
+<div class="text-left">
+<p class="font-headline-md text-headline-md text-on-surface !text-[16px]">Change Password</p>
+<p class="font-body-md text-on-surface-variant text-[12px]">Last updated 3 months ago</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- Biometric Unlock -->
+<div class="w-full flex items-center justify-between p-gutter bg-surface-container-lowest border border-outline-variant rounded-xl">
+<div class="flex items-center gap-stack-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface" data-icon="fingerprint">fingerprint</span>
+</div>
+<div class="text-left">
+<p class="font-headline-md text-headline-md text-on-surface !text-[16px]">Biometric Unlock</p>
+<p class="font-body-md text-on-surface-variant text-[12px]">FaceID or Fingerprint</p>
+</div>
+</div>
+<div class="relative inline-block w-12 h-6 transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200" id="biometric-toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-outline-variant cursor-pointer transition-colors duration-200" for="biometric-toggle"></label>
+</div>
+</div>
+<!-- 2-Step Verification -->
+<div class="w-full flex flex-col gap-stack-md p-gutter bg-surface-container-lowest border border-outline-variant rounded-xl">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-stack-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface" data-icon="security">security</span>
+</div>
+<div class="text-left">
+<p class="font-headline-md text-headline-md text-on-surface !text-[16px]">2-Step Verification</p>
+<p class="font-body-md text-on-surface-variant text-[12px]">Secure your transactions</p>
+</div>
+</div>
+<div class="relative inline-block w-12 h-6 transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10 transition-transform duration-200" id="two-step-toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-outline-variant cursor-pointer transition-colors duration-200" for="two-step-toggle"></label>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-stack-sm pt-stack-sm border-t border-outline-variant">
+<button class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg border border-secondary text-secondary font-label-md text-label-md hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined text-[16px]" data-icon="sms">sms</span> SMS
+                    </button>
+<button class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-secondary text-on-primary font-label-md text-label-md hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[16px]" data-icon="mail" style="font-variation-settings: 'FILL' 1;">mail</span> Email
+                    </button>
+</div>
+</div>
+</section>
+<!-- Illustration / Mood -->
+<section class="py-stack-lg">
+<div class="rounded-2xl overflow-hidden aspect-video relative group cursor-pointer shadow-lg">
+<img alt="Cybersecurity and Protection" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A highly detailed close-up of a sleek, dark metallic hardware security key sitting on a polished glass surface. The background is a sophisticated office environment with soft bokeh of emerald green neon lights and deep navy shadows, reflecting a modern corporate high-security vibe. The lighting is dramatic, high-contrast, and clinical, emphasizing the precision-engineered texture of the device. The overall mood is quiet, authoritative, and technologically advanced." src="https://lh3.googleusercontent.com/aida/AP1WRLvWP_rrfzFnnDHC2F2pDkcq9IhGTX6Ga7NGXtTAT6eAtpk6zfJ5jkn5Ikopzo5RXkiQllnNKh6dkFsJBqIvGq3W9sWUtFboEjDDARmWiQ11iizgnc3dO-8WEqwGCR-VgJ94DRAycUWRkSss9YlHXQ1330dYr5e18zFWiN7x3renJ9IAO58ilnP-XnQBe_Aaz9jNNOOEHDLsMbZ1K0cS0hjOU0pnG6Aqo0Qonq1SvYYNHGuMPujfoUNEHm15"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex items-end p-gutter">
+<p class="text-on-primary font-body-md italic text-[13px] opacity-90">"Security is not a product, but a process." — Stature Finance Commitment</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-gutter py-2 pb-safe-area-bottom bg-surface border-t border-outline-variant">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-lg">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Portfolio</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-lg">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-label-md text-label-md">Invest</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-lg">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-md text-label-md">Market</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary font-bold hover:bg-surface-container-low transition-colors p-2 rounded-lg">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+</nav>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('.toggle-checkbox').forEach(toggle => {
+            toggle.addEventListener('change', (e) => {
+                const parent = e.target.closest('div');
+                if(e.target.checked) {
+                    console.log('Security feature enabled');
+                } else {
+                    console.log('Security feature disabled - User should be warned');
+                }
+            });
+        });
+
+        // Simple button ripple effect simulation
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                this.classList.add('scale-95');
+                setTimeout(() => this.classList.remove('scale-95'), 150);
+            });
+        });
+    </script>
+</body></html>

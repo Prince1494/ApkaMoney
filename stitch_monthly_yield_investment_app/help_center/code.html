@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Help Center | Stature Finance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#000000",
+                        "on-primary-fixed": "#131b2e",
+                        "outline-variant": "#c6c6cd",
+                        "tertiary-fixed": "#e0e3e5",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "surface-tint": "#565e74",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "secondary": "#006c49",
+                        "on-surface": "#0b1c30",
+                        "surface-container": "#e5eeff",
+                        "on-background": "#0b1c30",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed": "#6ffbbe",
+                        "primary-fixed": "#dae2fd",
+                        "outline": "#76777d",
+                        "secondary-container": "#6cf8bb",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "on-tertiary-container": "#818486",
+                        "tertiary-container": "#191c1e",
+                        "inverse-primary": "#bec6e0",
+                        "background": "#f8f9ff",
+                        "surface": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed": "#191c1e",
+                        "on-secondary-container": "#00714d",
+                        "on-secondary-fixed": "#002113",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#131b2e",
+                        "on-primary-container": "#7c839b",
+                        "inverse-surface": "#213145",
+                        "primary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "0.5rem",
+                        "stack-md": "1rem",
+                        "gutter": "1rem",
+                        "stack-lg": "2rem",
+                        "safe-area-bottom": "2rem",
+                        "container-margin": "1rem"
+                    },
+                    "fontFamily": {
+                        "data-display": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "data-display": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- Top Navigation Anchor (As sub-page, leading icon is back) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface border-b border-outline-variant">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors" onclick="history.back()">
+<span class="material-symbols-outlined text-secondary">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Help Center</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-secondary">settings</span>
+</button>
+</header>
+<main class="mt-16 flex-grow pb-24">
+<!-- Hero Search Section -->
+<section class="relative px-gutter pt-8 pb-12 bg-primary-container overflow-hidden">
+<!-- Decorative Background Element -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary opacity-10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+<div class="relative z-10 space-y-stack-md">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-surface text-center">How can we help?</h2>
+<div class="relative max-w-xl mx-auto">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-primary-container">search</span>
+<input class="w-full h-14 pl-12 pr-4 bg-surface rounded-xl border-none text-body-lg focus:ring-2 focus:ring-secondary transition-all shadow-lg" placeholder="Search for FAQs or topics..." type="text"/>
+</div>
+<div class="flex flex-wrap justify-center gap-2 pt-2">
+<span class="font-label-md text-label-md text-on-primary-container px-3 py-1 bg-surface-variant/20 rounded-full border border-outline-variant/30">Reset password</span>
+<span class="font-label-md text-label-md text-on-primary-container px-3 py-1 bg-surface-variant/20 rounded-full border border-outline-variant/30">Transfer fees</span>
+<span class="font-label-md text-label-md text-on-primary-container px-3 py-1 bg-surface-variant/20 rounded-full border border-outline-variant/30">KYC check</span>
+</div>
+</div>
+</section>
+<!-- Categories Bento Grid -->
+<section class="px-gutter mt-stack-lg">
+<h3 class="font-headline-md text-headline-md mb-stack-md">Support Topics</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Account -->
+<div class="glass-card p-4 rounded-xl flex flex-col items-start gap-stack-sm hover:border-secondary transition-all cursor-pointer group">
+<div class="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">person</span>
+</div>
+<span class="font-headline-md text-[16px] text-on-surface">Account</span>
+<p class="font-body-md text-label-md text-on-surface-variant">Profiles, login, and security settings.</p>
+</div>
+<!-- Payments -->
+<div class="glass-card p-4 rounded-xl flex flex-col items-start gap-stack-sm hover:border-secondary transition-all cursor-pointer group">
+<div class="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="font-headline-md text-[16px] text-on-surface">Payments</span>
+<p class="font-body-md text-label-md text-on-surface-variant">Deposits, withdrawals, and bank links.</p>
+</div>
+<!-- Security -->
+<div class="glass-card p-4 rounded-xl flex flex-col items-start gap-stack-sm hover:border-secondary transition-all cursor-pointer group">
+<div class="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<span class="font-headline-md text-[16px] text-on-surface">Security</span>
+<p class="font-body-md text-label-md text-on-surface-variant">2FA, data privacy, and fraud alerts.</p>
+</div>
+<!-- Investments -->
+<div class="glass-card p-4 rounded-xl flex flex-col items-start gap-stack-sm hover:border-secondary transition-all cursor-pointer group">
+<div class="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<span class="font-headline-md text-[16px] text-on-surface">Investments</span>
+<p class="font-body-md text-label-md text-on-surface-variant">Stocks, ETFs, and portfolio tools.</p>
+</div>
+</div>
+</section>
+<!-- Featured Articles List -->
+<section class="px-gutter mt-stack-lg">
+<div class="flex justify-between items-center mb-stack-md">
+<h3 class="font-headline-md text-headline-md">Top Articles</h3>
+<button class="text-secondary font-label-md text-label-md flex items-center">
+                    View all <span class="material-symbols-outlined text-[16px] ml-1">chevron_right</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/30 hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary">description</span>
+<span class="font-body-lg text-body-lg text-on-surface">Setting up your multi-factor authentication</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">arrow_forward_ios</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/30 hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary">description</span>
+<span class="font-body-lg text-body-lg text-on-surface">Understanding our dividend reinvestment program</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">arrow_forward_ios</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/30 hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary">description</span>
+<span class="font-body-lg text-body-lg text-on-surface">How to download your annual tax statements</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">arrow_forward_ios</span>
+</div>
+</div>
+</section>
+<!-- Direct Support Banner -->
+<section class="px-gutter mt-stack-lg">
+<div class="relative rounded-2xl overflow-hidden bg-on-primary-fixed p-6 text-white h-48 flex items-center">
+<img class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-overlay" data-alt="A professional customer support environment with soft ambient lighting and modern technology interfaces. The scene depicts a helpful and secure financial advisor workspace, reflecting trust and premium service with deep navy and subtle green accents in a clean corporate style." src="https://lh3.googleusercontent.com/aida/AP1WRLvYHh6B9FoGTdhFh5XdtDs18fMAVSLcPgdbG5iTx8DWMyPtJoyynCkgV0jK1p3ks3biDh4ua4bHq3sF43llU1lc0JIm8MxnvqIFyHKpz3kJoDFxh67g4ICNiKSYcZGfzn4ZF_01CcUytvPGNDhe2XQ0mI3OYA1y-0AZj8Dg7EONxf8W8T2yWOcjpBRN0BBCitLaLgJ5Q3uip7SXZhkYuPqTfcMqUTeaUx7fpMvsOtjsnS0FxuSbNl1BZr4b"/>
+<div class="relative z-10 max-w-[60%]">
+<h4 class="font-headline-md text-headline-md mb-2">Still need help?</h4>
+<p class="font-body-md text-body-md text-white/80 mb-4">Our dedicated team is available 24/7 for premium support.</p>
+<button class="bg-secondary text-white font-label-md text-label-md px-6 py-3 rounded-lg hover:brightness-110 active:scale-95 transition-all">
+                        Contact Support
+                    </button>
+</div>
+</div>
+</section>
+<!-- Quick Links Footer-ish -->
+<section class="px-gutter mt-stack-lg flex flex-col gap-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex items-center gap-3 p-4 bg-surface-container rounded-xl">
+<div class="w-8 h-8 rounded-full bg-secondary/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</div>
+<div>
+<span class="block font-label-md text-label-md text-on-surface">Live Chat</span>
+<span class="block font-body-md text-[12px] text-on-surface-variant">Average response: 2 mins</span>
+</div>
+</div>
+<div class="flex items-center gap-3 p-4 bg-surface-container rounded-xl">
+<div class="w-8 h-8 rounded-full bg-secondary/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</div>
+<div>
+<span class="block font-label-md text-label-md text-on-surface">Email Support</span>
+<span class="block font-body-md text-[12px] text-on-surface-variant">Average response: 4 hours</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Shell (Suppressing FAB on Help Center as per mandate) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-gutter py-2 pb-safe-area-bottom bg-surface border-t border-outline-variant">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Portfolio</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-md text-label-md">Invest</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-md text-label-md">Market</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction for search input
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.02]');
+            searchInput.parentElement.classList.add('transition-transform');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.02]');
+        });
+
+        // Simple hover effect for cards
+        const cards = document.querySelectorAll('.glass-card');
+        cards.forEach(card => {
+            card.addEventListener('mousedown', () => {
+                card.style.transform = 'scale(0.96)';
+            });
+            card.addEventListener('mouseup', () => {
+                card.style.transform = 'scale(1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

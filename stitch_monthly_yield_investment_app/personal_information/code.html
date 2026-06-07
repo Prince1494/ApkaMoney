@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Edit Personal Information | Stature Finance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f8f9ff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#e0e3e5",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#bec6e0",
+                    "inverse-on-surface": "#eaf1ff",
+                    "outline": "#76777d",
+                    "surface-tint": "#565e74",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "tertiary": "#000000",
+                    "secondary": "#006c49",
+                    "outline-variant": "#c6c6cd",
+                    "primary": "#000000",
+                    "on-surface-variant": "#45464d",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#213145",
+                    "tertiary-container": "#191c1e",
+                    "surface-container": "#e5eeff",
+                    "secondary-container": "#6cf8bb",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#dae2fd",
+                    "on-tertiary-fixed": "#191c1e",
+                    "surface-container-high": "#dce9ff",
+                    "surface-container-low": "#eff4ff",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-bright": "#f8f9ff",
+                    "on-primary-fixed": "#131b2e",
+                    "on-secondary-container": "#00714d",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#0b1c30",
+                    "surface-dim": "#cbdbf5",
+                    "on-secondary-fixed": "#002113",
+                    "background": "#f8f9ff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#d3e4fe",
+                    "on-tertiary-container": "#818486",
+                    "on-surface": "#0b1c30",
+                    "on-primary-container": "#7c839b",
+                    "primary-container": "#131b2e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "safe-area-bottom": "2rem",
+                    "stack-sm": "0.5rem",
+                    "gutter": "1rem",
+                    "stack-lg": "2rem",
+                    "container-margin": "1rem",
+                    "stack-md": "1rem"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "data-display": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "data-display": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "500"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; display: inline-block; }
+        .focused-field:focus-within { border-color: #0b1c30; box-shadow: inset 0 0 0 1px #0b1c30; }
+        .glass-effect { backdrop-filter: blur(12px); background: rgba(255, 255, 255, 0.8); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-background border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-gutter h-16 sticky top-0 z-50">
+<button aria-label="Go back" class="hover:bg-surface-container-low transition-colors p-2 rounded-full active:opacity-80 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-secondary dark:text-secondary-fixed">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-on-surface">Profile</h1>
+<button aria-label="Settings" class="hover:bg-surface-container-low transition-colors p-2 rounded-full active:opacity-80 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-secondary dark:text-secondary-fixed">settings</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow px-gutter py-stack-lg max-w-xl mx-auto w-full">
+<!-- Identity Header Section -->
+<section class="mb-stack-lg flex flex-col items-center">
+<div class="relative group cursor-pointer">
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-secondary-container mb-4">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional studio headshot of a young male investor in a minimalist setting. The lighting is soft and high-key, emphasizing a clean and corporate modern aesthetic. He wears a neutral-toned sweater against a soft grey background that complements the Emerald Green and Navy Blue brand palette of the financial application. The mood is stable, reliable, and reflects quiet confidence." src="https://lh3.googleusercontent.com/aida/AP1WRLuOWp34dn2SznFqRER6NsDLagdhL96WhvHsNYWe8xXLvkwCXmjdRJBbwW7f0gjS1PpFyL3t0mrxvF6K3xdC92deml5AKkHdFtUlsIjo7UopNXTRyBL8CyLdjvaGiNCXEPjUdPOB49RimVmFmWAoKBN--M0vf8_a2qv1gkK5VjBXACPd3hR1HiIpjmSCXOpRohjyD0xwq5CUEWTfgDoZMP6R5-0Qgh2H2BeDXKkbwZXBpuecc5va9hs2WCqA"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-secondary text-on-secondary rounded-full p-1.5 border-2 border-surface shadow-sm">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+</div>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Personal Information</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 text-center">Maintain your identity records to ensure secure financial transactions.</p>
+</section>
+<!-- Edit Form -->
+<form class="space-y-stack-md" onsubmit="return false;">
+<!-- Full Name -->
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-md text-label-md text-on-surface-variant px-1" for="full_name">Full Name</label>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 focused-field transition-all">
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body-lg text-body-lg text-on-surface" id="full_name" type="text" value="Alexander Sterling"/>
+</div>
+</div>
+<!-- Email Address (Read-only) -->
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-md text-label-md text-on-surface-variant px-1" for="email">Email Address (Primary)</label>
+<div class="bg-surface-container border border-outline-variant rounded-lg p-3 flex items-center justify-between opacity-80">
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body-lg text-body-lg text-on-surface-variant cursor-not-allowed" id="email" readonly="" type="email" value="a.sterling@stature.finance"/>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">lock</span>
+</div>
+<p class="font-label-md text-[10px] text-on-secondary-container italic px-1">Contact support to change your verified email.</p>
+</div>
+<!-- Grid for Phone and DOB -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<!-- Phone Number -->
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-md text-label-md text-on-surface-variant px-1" for="phone">Phone Number</label>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 focused-field transition-all">
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body-lg text-body-lg text-on-surface" id="phone" type="tel" value="+1 (555) 902-1432"/>
+</div>
+</div>
+<!-- Date of Birth -->
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-md text-label-md text-on-surface-variant px-1" for="dob">Date of Birth</label>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 focused-field transition-all">
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body-lg text-body-lg text-on-surface" id="dob" type="date" value="1992-05-14"/>
+</div>
+</div>
+</div>
+<!-- Address (TextArea Style) -->
+<div class="flex flex-col gap-stack-sm">
+<label class="font-label-md text-label-md text-on-surface-variant px-1" for="address">Residential Address</label>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3 focused-field transition-all">
+<textarea class="w-full bg-transparent border-none p-0 focus:ring-0 font-body-lg text-body-lg text-on-surface resize-none" id="address" rows="3">722 Wall Street, Floor 14
+New York, NY 10005
+United States</textarea>
+</div>
+</div>
+<!-- Status Indicator (Subtle Data Visual) -->
+<div class="bg-surface-container-low p-4 rounded-xl flex items-center gap-4 mt-stack-lg border border-outline-variant">
+<div class="w-1 h-12 bg-secondary rounded-full"></div>
+<div>
+<h4 class="font-label-md text-label-md text-secondary">Identity Strength: High</h4>
+<p class="font-body-md text-[13px] text-on-surface-variant">Your personal data is encrypted and synced across your Stature accounts.</p>
+</div>
+</div>
+<!-- Save Changes Button -->
+<div class="pt-stack-md pb-stack-lg">
+<button class="w-full h-[52px] bg-secondary text-on-secondary font-headline-md text-headline-md rounded-lg shadow-sm hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2" onclick="handleSave()" type="button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    Save Changes
+                </button>
+</div>
+</form>
+</main>
+<!-- Success Toast (Hidden by default) -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 glass-effect border border-secondary-container px-6 py-3 rounded-full shadow-lg flex items-center gap-3 opacity-0 translate-y-4 pointer-events-none transition-all duration-300" id="toast">
+<span class="material-symbols-outlined text-secondary">verified</span>
+<span class="font-label-md text-on-surface">Changes saved successfully</span>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-gutter py-2 pb-safe-area-bottom bg-surface dark:bg-background border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant transition-colors hover:bg-surface-container-low rounded-lg p-1">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Portfolio</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant transition-colors hover:bg-surface-container-low rounded-lg p-1">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-label-md text-label-md">Invest</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant transition-colors hover:bg-surface-container-low rounded-lg p-1">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-md text-label-md">Market</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed font-bold transition-colors hover:bg-surface-container-low rounded-lg p-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+</nav>
+<script>
+        function handleSave() {
+            const btn = event.currentTarget;
+            const toast = document.getElementById('toast');
+            
+            // Interaction effect
+            btn.style.opacity = '0.7';
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Saving...';
+            
+            setTimeout(() => {
+                btn.style.opacity = '1';
+                btn.innerHTML = '<span class="material-symbols-outlined" style="font-variation-settings: \'FILL\' 1;">check_circle</span> Save Changes';
+                
+                // Show toast
+                toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                }, 3000);
+            }, 1200);
+        }
+
+        // Add focus effects to containers
+        document.querySelectorAll('input, textarea').forEach(field => {
+            field.addEventListener('focus', () => {
+                field.parentElement.classList.add('border-primary');
+            });
+            field.addEventListener('blur', () => {
+                field.parentElement.classList.remove('border-primary');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "inverse-on-surface": "#eaf1ff",
+                  "surface-container-highest": "#d3e4fe",
+                  "tertiary-fixed": "#e0e3e5",
+                  "on-background": "#0b1c30",
+                  "secondary": "#006c49",
+                  "secondary-container": "#6cf8bb",
+                  "primary-container": "#131b2e",
+                  "primary-fixed": "#dae2fd",
+                  "on-primary-fixed-variant": "#3f465c",
+                  "on-tertiary-container": "#818486",
+                  "outline-variant": "#c6c6cd",
+                  "on-tertiary-fixed": "#191c1e",
+                  "inverse-surface": "#213145",
+                  "surface-dim": "#cbdbf5",
+                  "on-secondary-fixed-variant": "#005236",
+                  "outline": "#76777d",
+                  "secondary-fixed-dim": "#4edea3",
+                  "on-primary": "#ffffff",
+                  "inverse-primary": "#bec6e0",
+                  "primary": "#000000",
+                  "surface-container": "#e5eeff",
+                  "surface-container-low": "#eff4ff",
+                  "on-error": "#ffffff",
+                  "error": "#ba1a1a",
+                  "secondary-fixed": "#6ffbbe",
+                  "on-secondary": "#ffffff",
+                  "on-primary-container": "#7c839b",
+                  "on-surface-variant": "#45464d",
+                  "background": "#f8f9ff",
+                  "on-error-container": "#93000a",
+                  "tertiary": "#000000",
+                  "surface-container-lowest": "#ffffff",
+                  "primary-fixed-dim": "#bec6e0",
+                  "surface-tint": "#565e74",
+                  "tertiary-fixed-dim": "#c4c7c9",
+                  "surface-bright": "#f8f9ff",
+                  "on-secondary-fixed": "#002113",
+                  "tertiary-container": "#191c1e",
+                  "surface-variant": "#d3e4fe",
+                  "surface-container-high": "#dce9ff",
+                  "surface": "#f8f9ff",
+                  "on-secondary-container": "#00714d",
+                  "on-primary-fixed": "#131b2e",
+                  "on-surface": "#0b1c30",
+                  "error-container": "#ffdad6",
+                  "on-tertiary-fixed-variant": "#444749",
+                  "on-tertiary": "#ffffff"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "stack-lg": "2rem",
+                  "container-margin": "1rem",
+                  "gutter": "1rem",
+                  "stack-sm": "0.5rem",
+                  "safe-area-bottom": "2rem",
+                  "stack-md": "1rem"
+          },
+          "fontFamily": {
+                  "headline-md": ["Inter"],
+                  "data-display": ["Inter"],
+                  "body-md": ["Inter"],
+                  "headline-lg": ["Inter"],
+                  "label-md": ["Inter"],
+                  "headline-lg-mobile": ["Inter"],
+                  "body-lg": ["Inter"]
+          },
+          "fontSize": {
+                  "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                  "data-display": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "500"}],
+                  "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                  "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                  "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                  "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      height: 120px;
+    }
+    .sparkline-path {
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1rem;
+    }
+    @media (max-width: 768px) {
+      .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-24 md:pb-0">
+<!-- TopAppBar Component -->
+<header class="w-full top-0 sticky bg-surface border-b border-outline-variant z-40">
+<div class="flex items-center px-container-margin h-16 w-full gap-4">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-surface-container transition-colors active:opacity-80">
+<span class="material-symbols-outlined text-primary" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary flex-1">Admin Panel</h1>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="search">search</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-container-margin py-stack-lg">
+<!-- Welcome Header -->
+<div class="mb-stack-lg flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background">Overview</h2>
+<p class="text-on-surface-variant font-body-md mt-1">Real-time platform performance and management metrics.</p>
+</div>
+<div class="flex gap-stack-sm">
+<button class="px-4 h-[44px] bg-white border border-outline-variant rounded-lg text-on-surface-variant font-label-md flex items-center gap-2 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="calendar_today">calendar_today</span>
+          Last 30 Days
+        </button>
+<button class="px-4 h-[44px] bg-primary text-on-primary rounded-lg font-label-md flex items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]" data-icon="download">download</span>
+          Export Report
+        </button>
+</div>
+</div>
+<!-- Metrics Grid -->
+<div class="bento-grid mb-stack-lg">
+<!-- AUM Card -->
+<div class="col-span-2 row-span-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md shadow-[0_4px_12px_rgba(0,0,0,0.04)] flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-on-surface-variant uppercase tracking-wider">Total Assets Under Management</span>
+<span class="bg-secondary-container/20 text-secondary px-2 py-1 rounded-full font-label-md flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-1" data-icon="trending_up">trending_up</span>
+              +12.4%
+            </span>
+</div>
+<div class="font-data-display text-data-display text-on-background">$1,482,905,320.00</div>
+</div>
+<div class="chart-container mt-4">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 400 100">
+<path class="sparkline-path stroke-secondary" d="M0,80 Q50,70 100,85 T200,60 T300,40 T400,20" fill="none"></path>
+<path d="M0,80 Q50,70 100,85 T200,60 T300,40 T400,20 V100 H0 Z" fill="url(#gradient-aum)" opacity="0.1"></path>
+<defs>
+<lineargradient id="gradient-aum" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:var(--secondary);stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:var(--secondary);stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+<!-- Users Card -->
+<div class="col-span-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<span class="font-label-md text-on-surface-variant uppercase tracking-wider block mb-4">Total Users</span>
+<div class="font-data-display text-data-display text-on-background mb-2">248,102</div>
+<div class="text-on-surface-variant font-body-md flex items-center gap-2">
+<span class="text-secondary font-label-md">+2.5k</span> this week
+        </div>
+<div class="mt-6 space-y-2">
+<div class="flex justify-between font-label-md text-on-surface-variant">
+<span>Retention Rate</span>
+<span>94%</span>
+</div>
+<div class="h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[94%]"></div>
+</div>
+</div>
+</div>
+<!-- Growth Rate Card -->
+<div class="col-span-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<span class="font-label-md text-on-surface-variant uppercase tracking-wider block mb-4">Daily Growth Rate</span>
+<div class="font-data-display text-data-display text-on-background mb-2">3.8%</div>
+<div class="text-on-surface-variant font-body-md flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="arrow_upward">arrow_upward</span>
+          Steady increase
+        </div>
+<div class="chart-container mt-4 h-[60px]">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 200 60">
+<path class="sparkline-path stroke-secondary" d="M0,50 L40,45 L80,48 L120,30 L160,35 L200,10" fill="none"></path>
+</svg>
+</div>
+</div>
+<!-- Pending KYC Card -->
+<div class="col-span-2 bg-primary-container text-on-primary rounded-xl p-stack-md shadow-[0_4px_12px_rgba(0,0,0,0.1)] relative overflow-hidden">
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="pending_actions">pending_actions</span>
+<span class="font-label-md text-on-primary-container uppercase tracking-wider">Pending KYC Requests</span>
+</div>
+<div class="font-data-display text-data-display text-white mb-2">1,204</div>
+<p class="text-on-primary-container font-body-md max-w-xs">High volume detected in European markets. Requires attention from verification teams.</p>
+</div>
+<div class="mt-4">
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-full font-label-md hover:scale-105 transition-transform">
+              Review Now
+            </button>
+</div>
+</div>
+<!-- Decorative abstract pattern -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary opacity-10 rounded-full blur-3xl -mr-16 -mt-16"></div>
+</div>
+<!-- Geographic Distribution -->
+<div class="col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-background">Geographic Distribution</h3>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="public">public</span>
+</div>
+<div class="flex gap-4 items-center">
+<div class="w-1/2 aspect-square bg-surface-container rounded-lg relative overflow-hidden group">
+<img class="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 transition-all duration-500" data-alt="A stylized, clean vector-style world map used as a data visualization background. The map is set against a minimalist light-mode aesthetic with soft grey continents and subtle navy outlines. Floating data nodes or glowing points are scattered across major financial hubs. The lighting is bright and modern, evoking a high-end corporate analytics dashboard atmosphere." src="https://lh3.googleusercontent.com/aida/AP1WRLtHR0SfzhJ_qB7TPCSnU6cG_JnvubpBfMXyTxyx58OI0lOGdUvaxI62q6QLxsEWnb8EqBeLI3RfPqBnqGxlvDkn8eNDGjQ6FqbVVqwgX4nawyeIyFcLCoobz2t3i3dz9Hi2dgyIw9zjS8f7HCu92rrxUmdFJ5v10-tlZgoKOyz18sRyr-LahLiMtK-d0Mslpk6dW82EjmM9sZ8-4SxfGOoQx5OPPjiizC4o9XM2TodKJwlCZIQ4OTYe8r0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+</div>
+<div class="w-1/2 space-y-4">
+<div class="space-y-1">
+<div class="flex justify-between font-label-md text-on-surface">
+<span>North America</span>
+<span>42%</span>
+</div>
+<div class="h-2 bg-surface-container rounded-full">
+<div class="h-full bg-secondary w-[42%]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between font-label-md text-on-surface">
+<span>Europe</span>
+<span>35%</span>
+</div>
+<div class="h-2 bg-surface-container rounded-full">
+<div class="h-full bg-secondary w-[35%]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between font-label-md text-on-surface">
+<span>Asia-Pacific</span>
+<span>18%</span>
+</div>
+<div class="h-2 bg-surface-container rounded-full">
+<div class="h-full bg-secondary w-[18%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Transactions / Activity -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.04)]">
+<div class="p-stack-md border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-background">Recent Transactions</h3>
+<button class="text-secondary font-label-md hover:underline">View All</button>
+</div>
+<div class="divide-y divide-outline-variant">
+<!-- Transaction Row 1 -->
+<div class="flex items-center px-stack-md py-4 h-16 hover:bg-surface-container-low transition-colors group">
+<div class="w-10 h-10 rounded-full bg-secondary-container/10 flex items-center justify-center mr-stack-md">
+<span class="material-symbols-outlined text-secondary" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div class="flex-1">
+<div class="font-body-lg text-on-background">Deposit via Bank Transfer</div>
+<div class="text-on-surface-variant text-label-md uppercase">Transaction #49012</div>
+</div>
+<div class="text-right">
+<div class="font-headline-md text-on-background">+$12,400.00</div>
+<div class="text-label-md text-secondary">COMPLETE</div>
+</div>
+</div>
+<!-- Transaction Row 2 -->
+<div class="flex items-center px-stack-md py-4 h-16 hover:bg-surface-container-low transition-colors">
+<div class="w-10 h-10 rounded-full bg-primary-container/5 flex items-center justify-center mr-stack-md">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="shopping_cart">shopping_cart</span>
+</div>
+<div class="flex-1">
+<div class="font-body-lg text-on-background">Equity Purchase: TSLA</div>
+<div class="text-on-surface-variant text-label-md uppercase">Transaction #49011</div>
+</div>
+<div class="text-right">
+<div class="font-headline-md text-on-background">-$4,210.50</div>
+<div class="text-label-md text-secondary">COMPLETE</div>
+</div>
+</div>
+<!-- Transaction Row 3 -->
+<div class="flex items-center px-stack-md py-4 h-16 hover:bg-surface-container-low transition-colors">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center mr-stack-md">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+</div>
+<div class="flex-1">
+<div class="font-body-lg text-on-background">Withdrawal Request</div>
+<div class="text-on-surface-variant text-label-md uppercase">Transaction #48995</div>
+</div>
+<div class="text-right">
+<div class="font-headline-md text-on-background">-$50,000.00</div>
+<div class="text-label-md text-on-tertiary-container">PENDING</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar Component -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-2 pb-safe-area-bottom bg-surface shadow-[0_-4px_12px_rgba(0,0,0,0.04)] md:hidden z-50">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-all active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Users</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-all active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-md text-label-md">Transactions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high transition-all active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<!-- Desktop Sidebar Navigation (Mimicking the platform feel for larger screens) -->
+<aside class="hidden md:flex fixed left-0 top-16 bottom-0 w-64 bg-surface border-r border-outline-variant flex-col p-4 z-30">
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg font-body-md transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+        Overview
+      </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-lg font-body-md transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+        Users
+      </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-lg font-body-md transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+        Transactions
+      </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-lg font-body-md transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+        KYC Verification
+      </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container rounded-lg font-body-md transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+        Settings
+      </a>
+</div>
+<div class="mt-auto p-4 bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white font-label-md">JD</div>
+<div class="overflow-hidden">
+<div class="font-label-md text-on-background truncate">John Doe</div>
+<div class="text-[10px] text-on-surface-variant truncate">Senior Administrator</div>
+</div>
+</div>
+<button class="w-full text-left text-error font-label-md flex items-center gap-2 mt-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="logout">logout</span>
+        Sign Out
+      </button>
+</div>
+</aside>
+<script>
+    // Micro-interaction for trend numbers
+    document.querySelectorAll('.font-data-display').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        el.style.transform = 'translateY(-2px)';
+        el.style.transition = 'transform 0.3s ease';
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = 'translateY(0)';
+      });
+    });
+
+    // Simple interaction for the review button
+    const reviewBtn = document.querySelector('button.bg-secondary');
+    if(reviewBtn) {
+      reviewBtn.onclick = () => {
+        reviewBtn.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="sync">sync</span> Loading...';
+        setTimeout(() => {
+          reviewBtn.innerHTML = 'Review Now';
+        }, 1500);
+      }
+    }
+  </script>
+</body></html>

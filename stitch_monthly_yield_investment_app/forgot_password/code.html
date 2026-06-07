@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Forgot Password - Stature Finance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#6ffbbe",
+                        "primary-fixed": "#dae2fd",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#bec6e0",
+                        "surface-tint": "#565e74",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface": "#f8f9ff",
+                        "on-secondary-container": "#00714d",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-container": "#131b2e",
+                        "primary": "#000000",
+                        "on-tertiary-container": "#818486",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "surface-dim": "#cbdbf5",
+                        "secondary": "#006c49",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#191c1e",
+                        "on-primary-container": "#7c839b",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#0b1c30",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#0b1c30",
+                        "inverse-surface": "#213145",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container": "#e5eeff",
+                        "surface-variant": "#d3e4fe",
+                        "tertiary-fixed": "#e0e3e5",
+                        "secondary-container": "#6cf8bb",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c6c6cd",
+                        "on-surface-variant": "#45464d",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#000000",
+                        "outline": "#76777d",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed": "#131b2e",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "background": "#f8f9ff",
+                        "on-tertiary-fixed": "#191c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-margin": "1rem",
+                        "stack-sm": "0.5rem",
+                        "stack-md": "1rem",
+                        "safe-area-bottom": "2rem",
+                        "gutter": "1rem",
+                        "stack-lg": "2rem"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "data-display": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "data-display": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "500"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen flex flex-col items-center justify-center font-body-md text-on-surface">
+<!-- Header Section (Brand Identity) -->
+<header class="w-full max-w-md px-container-margin mb-stack-lg flex flex-col items-center">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="account_balance">account_balance</span>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Stature Finance</h1>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-md px-container-margin flex flex-col gap-stack-lg">
+<!-- Feature Image Placeholder -->
+<div class="w-full h-48 rounded-xl overflow-hidden mb-stack-md bg-surface-container">
+<img alt="Security and Recovery" class="w-full h-full object-cover grayscale opacity-80" data-alt="A sophisticated close-up of a high-tech biometric security sensor on a brushed metal surface in a clean, modern bank vault setting. The lighting is crisp and high-key, emphasizing a light-mode corporate aesthetic with subtle emerald green highlights. The image conveys themes of safety, data protection, and professional reliability using a minimalist color palette of whites, light greys, and deep greens." src="https://lh3.googleusercontent.com/aida/AP1WRLtQN02aSWjEuVlj_8p5VD-n0rahfuA3tCgWRHdiodcPxTAQoxRo0nnOkeRV9byavH_UEs1zFOmk2hTByQdqTTwqcO6V1nlbDw_JhckAJirNPqnnt4BfPsyOZYnl0FO-4XDAIa6CV_31tUnwbsLiNglIfm3pgWnXPrN9Qrb6-KSyq54A7ubFO6DJjzXlBX7tN_yjOCLD5IGvzFhVyyAgJ5Ytvhmm9E09Wk1YjmehQo75oYQb4Bbj9OXuoEQM"/>
+</div>
+<!-- Recovery Card -->
+<section class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant card-shadow">
+<div class="mb-stack-md">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">Forgot Password</h2>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                    Enter your email or phone number and we'll send you a link to reset your password.
+                </p>
+</div>
+<form class="flex flex-col gap-stack-md" onsubmit="return false;">
+<!-- Input Field Group -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant" for="contact_method">Email or Phone Number</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-secondary transition-colors" data-icon="mail">mail</span>
+<input class="w-full h-12 pl-10 pr-4 rounded bg-surface-container-lowest border border-outline-variant focus:border-secondary focus:ring-1 focus:ring-secondary transition-all outline-none text-on-surface font-body-md" id="contact_method" placeholder="name@example.com" type="text"/>
+</div>
+</div>
+<!-- Primary Action Button -->
+<button class="w-full h-[52px] bg-secondary text-on-secondary font-headline-md text-headline-md rounded-lg flex items-center justify-center hover:opacity-90 active:scale-[0.98] transition-all" type="submit">
+                    Send Reset Link
+                </button>
+</form>
+</section>
+<!-- Secondary Navigation -->
+<nav class="flex justify-center">
+<a class="flex items-center gap-1 font-label-md text-label-md text-secondary hover:underline transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_back">arrow_back</span>
+                Back to Login
+            </a>
+</nav>
+</main>
+<!-- Footer Space / Legal -->
+<footer class="mt-auto py-8 text-center px-container-margin">
+<p class="font-label-md text-label-md text-on-surface-variant">
+            © 2024 Stature Finance. Secure Wealth Management.
+        </p>
+</footer>
+<script>
+        // Simple micro-interaction for input icon switching
+        const inputField = document.getElementById('contact_method');
+        const iconSpan = document.querySelector('[data-icon="mail"]');
+
+        inputField.addEventListener('input', (e) => {
+            const val = e.target.value;
+            const isPhone = /^\+?[\d\s\-]{3,}$/.test(val);
+            
+            if (isPhone) {
+                iconSpan.textContent = 'phone_iphone';
+            } else {
+                iconSpan.textContent = 'mail';
+            }
+        });
+
+        // Atmospheric ripple effect on button
+        const btn = document.querySelector('button');
+        btn.addEventListener('click', function(e) {
+            let x = e.clientX - e.target.offsetLeft;
+            let y = e.clientY - e.target.offsetTop;
+            
+            let ripple = document.createElement('span');
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.classList.add('absolute', 'w-2', 'h-2', 'bg-white/20', 'rounded-full', 'animate-ping');
+            this.appendChild(ripple);
+            
+            setTimeout(() => { ripple.remove(); }, 600);
+        });
+    </script>
+</body></html>

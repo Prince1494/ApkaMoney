@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stature Finance - Deposit Funds</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#76777d",
+                        "inverse-surface": "#213145",
+                        "primary-container": "#131b2e",
+                        "secondary-fixed": "#6ffbbe",
+                        "outline-variant": "#c6c6cd",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-tertiary-fixed-variant": "#444749",
+                        "on-surface-variant": "#45464d",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#e5eeff",
+                        "tertiary-container": "#191c1e",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#7c839b",
+                        "on-background": "#0b1c30",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-primary": "#bec6e0",
+                        "on-surface": "#0b1c30",
+                        "background": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#c4c7c9",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#191c1e",
+                        "tertiary-fixed": "#e0e3e5",
+                        "secondary": "#006c49",
+                        "on-tertiary-container": "#818486",
+                        "secondary-container": "#6cf8bb",
+                        "on-secondary-fixed": "#002113",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-container": "#00714d",
+                        "surface-container-high": "#dce9ff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-bright": "#f8f9ff",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-low": "#eff4ff",
+                        "surface-tint": "#565e74",
+                        "primary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#131b2e",
+                        "tertiary": "#000000",
+                        "secondary-fixed-dim": "#4edea3",
+                        "surface": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "0.5rem",
+                        "gutter": "1rem",
+                        "container-margin": "1rem",
+                        "stack-md": "1rem",
+                        "stack-lg": "2rem",
+                        "safe-area-bottom": "2rem"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "data-display": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "data-display": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-ring {
+            box-shadow: 0 0 0 2px #006c49;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .transition-height {
+            transition: max-height 0.3s ease-out, opacity 0.2s ease-in;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md antialiased pb-24">
+<header class="bg-surface sticky top-0 z-40 w-full flex justify-between items-center px-container-margin py-stack-sm border-b border-outline-variant">
+<div class="flex items-center gap-stack-sm">
+<button class="p-2 -ml-2 hover:bg-surface-container rounded-full transition-colors active:scale-95" onclick="window.history.back()">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md-mobile text-on-surface">Deposit Funds</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container text-sm">help</span>
+</div>
+</header>
+<main class="px-container-margin pt-stack-lg max-w-md mx-auto">
+<section class="mb-stack-lg">
+<div class="flex flex-col gap-stack-sm mb-stack-md">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Step 1: Choose Currency</span>
+<p class="font-body-md text-on-surface-variant">Select the currency you wish to use for funding your account.</p>
+</div>
+<div class="flex flex-col gap-stack-sm"><button class="currency-card glass-card rounded-xl p-stack-md flex items-center justify-between transition-all duration-200 active:scale-95 border-2 border-transparent" id="card-upi" onclick="selectCurrency('upi')"><div class="flex items-center gap-stack-md"><div class="w-12 h-12 rounded-full overflow-hidden shadow-sm"><img alt="UPI" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLs0cOUBHemYM2BI5prWu1TeLYZrBBhsinlXL_HGiwg1vNPVXSM7UtET9F1yrvUIQ4pVR6QdUtFjmzJ73y0gt-ECXLpg7F3bAn9j3CPxF6j5ZXWT_PrUg5RVmxgzSuEaYxOftLnaCMUxO6_pWJ-rqpjZ5xD7P04sXF_loMenwMx0wcNhOfO_ybXw2aFICq0G-ASouTUSlDHDT-AdaWG-a5bjIRmizdYc0gpO8M_Onsb54txtLVLCUHiJ2ZZU"/></div><div class="text-left"><span class="block font-headline-md text-[16px] text-on-surface">UPI</span><span class="block font-label-md text-label-md text-on-surface-variant">GPay, PhonePe, Paytm • Instant</span></div></div><span class="material-symbols-outlined text-outline">chevron_right</span></button>
+<!-- INR Card (Kept for context) -->
+<button class="currency-card glass-card rounded-xl p-stack-md flex items-center justify-between transition-all duration-200 active:scale-95 border-2 border-transparent" id="card-inr" onclick="selectCurrency('inr')">
+<div class="flex items-center gap-stack-md">
+<div class="w-12 h-12 rounded-full overflow-hidden shadow-sm">
+<img alt="Indian Rupee" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLvrRBfYsgmY5dKNBDQs5LwxCoNiHmov05Z_WnJc8IC7kczgksaLMER_eff-IDdH1rek5jW75OCdVjzmsPErgqQBfYvVLfS-q-JVOmbCS40jpXqDSd_3Sl5y_o00QcrsUfPz9qKtvl3SMoNbJZj5sS-j2inVOIqc7jt0hPZoMIcpXORlwoz64-HXii4dfI3vuWK8ylTYAk_0KbrnUklCG4NJ6boPNQE_vM68-gRRAmmV4QJM97qMlQjCOtgN"/>
+</div>
+<div class="text-left">
+<span class="block font-headline-md text-[16px] text-on-surface">INR</span>
+<span class="block font-label-md text-label-md text-on-surface-variant">Local Currency</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+<!-- USDT TRC20 -->
+<button class="currency-card glass-card rounded-xl p-stack-md flex items-center justify-between transition-all duration-200 active:scale-95 border-2 border-transparent" id="card-usdt-trc20">
+<div class="flex items-center gap-stack-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-white">lan</span>
+</div>
+<div class="text-left">
+<span class="block font-headline-md text-[16px] text-on-surface">USDT (TRC20)</span>
+<span class="block font-label-md text-label-md text-secondary">Tron Network • ~2 mins</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+<!-- USDT ERC20 -->
+<button class="currency-card glass-card rounded-xl p-stack-md flex items-center justify-between transition-all duration-200 active:scale-95 border-2 border-transparent" id="card-usdt-erc20">
+<div class="flex items-center gap-stack-md">
+<div class="w-12 h-12 rounded-lg bg-[#627EEA] flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-white">token</span>
+</div>
+<div class="text-left">
+<span class="block font-headline-md text-[16px] text-on-surface">USDT (ERC20)</span>
+<span class="block font-label-md text-label-md text-on-surface-variant">Ethereum Network • ~10 mins</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+<!-- USDT BEP20 -->
+<button class="currency-card glass-card rounded-xl p-stack-md flex items-center justify-between transition-all duration-200 active:scale-95 border-2 border-transparent" id="card-usdt-bep20">
+<div class="flex items-center gap-stack-md">
+<div class="w-12 h-12 rounded-lg bg-secondary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-on-secondary-container">account_balance</span>
+</div>
+<div class="text-left">
+<span class="block font-headline-md text-[16px] text-on-surface">USDT (BEP20)</span>
+<span class="block font-label-md text-label-md text-on-surface-variant">BSC Network • ~3 mins</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+<!-- Exchange Transfer -->
+<button class="currency-card glass-card rounded-xl p-stack-md flex items-center justify-between transition-all duration-200 active:scale-95 border-2 border-transparent" id="card-exchange">
+<div class="flex items-center gap-stack-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant">sync_alt</span>
+</div>
+<div class="text-left">
+<span class="block font-headline-md text-[16px] text-on-surface">Direct from Exchange</span>
+<span class="block font-label-md text-label-md text-on-surface-variant">Binance, KuCoin, etc.</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Method Section -->
+<section class="mt-stack-lg p-stack-md bg-surface-container-low rounded-xl border border-outline-variant/30">
+<div class="flex items-start gap-stack-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">info</span>
+<p class="font-body-md text-on-surface-variant text-[13px]">Stature Finance ensures your funds are secured via institutional-grade custody. Please ensure you select the correct network (TRC20, ERC20, or BEP20) before sending funds. Sending USDT to the wrong network address will result in permanent loss of funds.</p>
+</div>
+</section>
+</main>
+<footer class="fixed bottom-0 left-0 w-full flex justify-around items-center bg-surface border-t border-outline-variant pb-safe-area-bottom px-gutter z-50 h-16 shadow-md">
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-secondary font-bold">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Invest</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">group_add</span>
+<span class="font-label-md text-label-md">Referrals</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</div>
+</footer>
+<script>
+        function selectCurrency(type) {
+            const inrCard = document.getElementById('card-inr');
+            const usdtCard = document.getElementById('card-usdt');
+            const methodSection = document.getElementById('method-section');
+            const methodsInr = document.getElementById('methods-inr');
+            const methodsUsdt = document.getElementById('methods-usdt');
+
+            // Reset UI
+            inrCard.classList.remove('active-ring', 'bg-secondary/5');
+            usdtCard.classList.remove('active-ring', 'bg-secondary/5');
+            methodsInr.classList.add('hidden');
+            methodsUsdt.classList.add('hidden');
+
+            // Select
+            if (type === 'inr') {
+                inrCard.classList.add('active-ring', 'bg-secondary/5');
+                methodsInr.classList.remove('hidden');
+            } else {
+                usdtCard.classList.add('active-ring', 'bg-secondary/5');
+                methodsUsdt.classList.remove('hidden');
+            }
+
+            // Show Section
+            methodSection.classList.remove('hidden');
+            setTimeout(() => {
+                methodSection.classList.remove('opacity-0');
+            }, 50);
+            
+            // Scroll to methods
+            methodSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function highlightMethod(el) {
+            // Remove previous highlights
+            document.querySelectorAll('#method-section .glass-card').forEach(card => {
+                card.classList.remove('border-secondary', 'bg-secondary/5');
+                card.querySelector('.material-symbols-outlined:last-child').innerText = 'chevron_right';
+                card.querySelector('.material-symbols-outlined:last-child').classList.remove('text-secondary');
+            });
+
+            // Add highlight
+            el.classList.add('border-secondary', 'bg-secondary/5');
+            el.querySelector('.material-symbols-outlined:last-child').innerText = 'check_circle';
+            el.querySelector('.material-symbols-outlined:last-child').classList.add('text-secondary');
+
+            // Feedback
+            const btn = el.closest('div').parentElement.nextElementSibling;
+            // Simulated navigation delay
+            setTimeout(() => {
+                console.log("Navigating to method details...");
+            }, 300);
+        }
+    </script>
+</body></html>
